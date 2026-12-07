@@ -33,6 +33,7 @@ import {
 } from 'recharts';
 import { toast } from 'sonner';
 import { AppShell } from '../../components/app/AppShell.tsx';
+import { Modal } from '../../components/ui/Modal.tsx';
 import { EmptyState, ErrorState, SkeletonCard } from '../../components/ui/States.tsx';
 import { api, ApiClientError } from '../../lib/api.ts';
 import {
@@ -571,11 +572,15 @@ export function ExpensesPage() {
       </div>
 
       {/* Record Expense Modal */}
-      {expenseModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-xl border border-border-hairline bg-surface-canvas p-6 shadow-xl">
+      <Modal
+        open={expenseModalOpen}
+        onClose={() => setExpenseModalOpen(false)}
+        labelledBy="expense-modal-title"
+        backdropClassName="bg-black/50 backdrop-blur-xs"
+        panelClassName="max-w-md p-6"
+      >
             <div className="flex items-center justify-between pb-3 border-b border-border-hairline">
-              <h3 className="font-display text-base font-bold text-ink-primary">
+              <h3 id="expense-modal-title" className="font-display text-base font-bold text-ink-primary">
                 {editingExpense ? 'Edit Expense' : 'Record New Expense'}
               </h3>
               <button
@@ -684,16 +689,18 @@ export function ExpensesPage() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </Modal>
 
       {/* Set Category Budget Modal */}
-      {budgetModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-xl border border-border-hairline bg-surface-canvas p-6 shadow-xl">
+      <Modal
+        open={budgetModalOpen}
+        onClose={() => setBudgetModalOpen(false)}
+        labelledBy="budget-modal-title"
+        backdropClassName="bg-black/50 backdrop-blur-xs"
+        panelClassName="max-w-md p-6"
+      >
             <div className="flex items-center justify-between pb-3 border-b border-border-hairline">
-              <h3 className="font-display text-base font-bold text-ink-primary">
+              <h3 id="budget-modal-title" className="font-display text-base font-bold text-ink-primary">
                 Set Category Budget
               </h3>
               <button
@@ -768,9 +775,7 @@ export function ExpensesPage() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </Modal>
     </AppShell>
   );
 }

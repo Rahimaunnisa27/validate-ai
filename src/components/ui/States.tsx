@@ -1,7 +1,8 @@
 import { AlertCircle, RefreshCw } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
-import { useEffect, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { MOTION_EASE } from '../../lib/motion.ts';
+import { Modal } from './Modal.tsx';
 
 export function SkeletonCard({ rows = 3 }: { rows?: number }) {
   return (
@@ -116,29 +117,19 @@ export function ConfirmDialog({
 }) {
   const reducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !loading) onCancel();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, loading, onCancel]);
-
-  if (!open) return null;
-
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink-primary/40 backdrop-blur-[2px] p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="confirm-dialog-title"
+    <Modal
+      open={open}
+      onClose={onCancel}
+      closeDisabled={loading}
+      labelledBy="confirm-dialog-title"
+      panelClassName="max-w-md p-0 overflow-hidden"
     >
       <motion.div
         initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
         animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
         transition={{ duration: 0.18, ease: MOTION_EASE }}
-        className="w-full max-w-md rounded-xl border border-border-hairline bg-surface-canvas p-6 shadow-xl"
+        className="p-6"
       >
         <h2 id="confirm-dialog-title" className="text-lg font-semibold text-ink-primary">
           {title}
@@ -163,6 +154,6 @@ export function ConfirmDialog({
           </button>
         </div>
       </motion.div>
-    </div>
+    </Modal>
   );
 }

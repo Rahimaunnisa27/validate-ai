@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AppShell } from '../../components/app/AppShell.tsx';
+import { Modal } from '../../components/ui/Modal.tsx';
 import { EmptyState, ErrorState, SkeletonCard } from '../../components/ui/States.tsx';
 import { api, ApiClientError } from '../../lib/api.ts';
 import {
@@ -611,11 +612,15 @@ export function TasksPage() {
       </div>
 
       {/* Task Create / Edit Modal */}
-      {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-xl border border-border-hairline bg-surface-canvas p-6 shadow-xl">
+      <Modal
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        labelledBy="task-modal-title"
+        backdropClassName="bg-black/50 backdrop-blur-xs"
+        panelClassName="max-w-xl max-h-[90vh] overflow-y-auto p-6"
+      >
             <div className="flex items-center justify-between pb-4 border-b border-border-hairline">
-              <h3 className="font-display text-lg font-bold text-ink-primary">
+              <h3 id="task-modal-title" className="font-display text-lg font-bold text-ink-primary">
                 {editingTask ? 'Edit Task' : 'Create New Task'}
               </h3>
               <button
@@ -759,9 +764,7 @@ export function TasksPage() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </Modal>
     </AppShell>
   );
 }

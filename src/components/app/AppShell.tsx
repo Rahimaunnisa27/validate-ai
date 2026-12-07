@@ -26,6 +26,7 @@ import { Link, Navigate, NavLink, useLocation, useNavigate } from 'react-router-
 import { toast } from 'sonner';
 import { useAuth } from '../../context/AuthContext.tsx';
 import { MOTION_DURATIONS } from '../../lib/motion.ts';
+import { Modal } from '../ui/Modal.tsx';
 
 const WORKSPACE_NAV = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -91,15 +92,6 @@ export function AppShell({
   useEffect(() => {
     setMobileOpen(false);
   }, [location.pathname]);
-
-  useEffect(() => {
-    if (!mobileOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileOpen(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mobileOpen]);
 
   const handleLogout = async () => {
     setLoggingOut(true);
@@ -182,17 +174,16 @@ export function AppShell({
         {sidebarContent}
       </aside>
 
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true">
-          <div
-            className="fixed inset-0 bg-ink-primary/35 backdrop-blur-[2px]"
-            onClick={() => setMobileOpen(false)}
-          />
-          <div className="fixed inset-y-0 left-0 w-[260px] max-w-[85vw] shadow-xl">
-            {sidebarContent}
-          </div>
-        </div>
-      )}
+      <Modal
+        open={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+        variant="drawer-left"
+        ariaLabel="Workspace navigation"
+        wrapperClassName="lg:hidden"
+        backdropClassName="bg-ink-primary/35 backdrop-blur-[2px]"
+      >
+        {sidebarContent}
+      </Modal>
 
       <div className="flex-1 min-w-0 flex flex-col">
         <header className="sticky top-0 z-30 h-16 bg-surface-canvas/95 backdrop-blur border-b border-border-hairline px-4 sm:px-8 flex items-center justify-between gap-4">

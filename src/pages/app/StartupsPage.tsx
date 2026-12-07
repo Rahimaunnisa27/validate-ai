@@ -6,6 +6,7 @@ import { useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import type { z } from 'zod';
 import { AppShell } from '../../components/app/AppShell.tsx';
+import { Modal } from '../../components/ui/Modal.tsx';
 import {
   ConfirmDialog,
   EmptyState,
@@ -297,14 +298,12 @@ export function StartupsPage() {
         )}
       </div>
 
-      {modalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink-primary/40 backdrop-blur-[2px] p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="startup-modal-title"
-        >
-          <div className="w-full max-w-lg rounded-xl border border-border-hairline bg-surface-canvas p-6 shadow-xl max-h-[90vh] overflow-y-auto">
+      <Modal
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        labelledBy="startup-modal-title"
+        panelClassName="max-w-lg p-6 max-h-[90vh] overflow-y-auto"
+      >
             <div className="flex items-center justify-between pb-4 border-b border-border-hairline">
               <h2 id="startup-modal-title" className="text-lg font-semibold text-ink-primary">
                 {editing ? 'Edit Startup' : 'Create Startup'}
@@ -457,9 +456,7 @@ export function StartupsPage() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </Modal>
 
       <ConfirmDialog
         open={Boolean(deleteTarget)}
