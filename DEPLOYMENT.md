@@ -51,7 +51,7 @@ The included [Dockerfile](Dockerfile) builds a multi-stage Node 22 Alpine image 
 
 ### Option B: Direct Node.js Production Start (Without Docker)
 
-Always run both client and server builds before running `npm start`:
+Always run both client and server builds before running `npm start` (or run `npm run build:all`):
 
 ```bash
 npm ci
@@ -59,6 +59,8 @@ npm run build
 npm run build:server
 NODE_ENV=production TRUST_PROXY=1 npm start
 ```
+
+> **Frontend Chunk Resilience & Client Support**: Workspace routes are code-split with `React.lazy` + `Suspense` inside a top-level `ErrorBoundary` with a clean reload recovery UI if an older client hits stale hashed chunks right after a deploy. The UI supports keyboard navigation (focus-trapped modals, ARIA labels, WCAG AA contrast tokens) and mobile/tablet viewports (`375px`–`768px`, `16px` mobile inputs, `44px` touch targets, scrollable drawers/modals, and snap Kanban boards).
 
 ---
 
