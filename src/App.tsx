@@ -1,7 +1,8 @@
 import { lazy, Suspense, type ComponentType } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import { RequireAuth } from './components/app/AppShell.tsx';
+import { ErrorBoundary } from './components/ui/ErrorBoundary.tsx';
 import { AuthProvider } from './context/AuthContext.tsx';
 import {
   ForgotPasswordPage,
@@ -18,6 +19,7 @@ import {
   TermsPage,
 } from './pages/public/InfoPages.tsx';
 import { LandingPage } from './pages/public/LandingPage.tsx';
+import { NotFoundPage } from './pages/public/NotFoundPage.tsx';
 
 function lazyNamed<TModule extends Record<string, unknown>>(
   loader: () => Promise<TModule>,
@@ -71,11 +73,12 @@ function RouteLoadingFallback() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Toaster position="top-right" richColors closeButton />
-        <Suspense fallback={<RouteLoadingFallback />}>
-          <Routes>
+    <ErrorBoundary>
+      <AuthProvider>
+        <BrowserRouter>
+          <Toaster position="top-right" richColors closeButton />
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <Routes>
             {/* Public Routes (Landing & core pages eagerly loaded) */}
             <Route path="/" element={<LandingPage />} />
             <Route path="/about" element={<AboutPage />} />
@@ -246,10 +249,11 @@ export default function App() {
               }
             />
 
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
-      </BrowserRouter>
-    </AuthProvider>
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
+        </BrowserRouter>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }
