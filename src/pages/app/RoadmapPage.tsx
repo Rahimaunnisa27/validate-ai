@@ -14,7 +14,7 @@ import {
   Sparkles,
   Trash2,
 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { AppShell } from '../../components/app/AppShell.tsx';
@@ -32,6 +32,7 @@ import {
 } from '../../shared/phase5Schemas.ts';
 
 export function RoadmapPage() {
+  const formId = useId();
   const [plans, setPlans] = useState<RoadmapPlanRecord[]>([]);
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);
   const [activePlan, setActivePlan] = useState<RoadmapPlanRecord | null>(null);
@@ -215,10 +216,14 @@ export function RoadmapPage() {
 
           <form onSubmit={handleGenerate} className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 items-end">
             <div>
-              <label className="block text-xs font-semibold text-ink-primary mb-1">
+              <label
+                htmlFor={`${formId}-roadmap-idea`}
+                className="block text-xs font-semibold text-ink-primary mb-1"
+              >
                 From Saved Idea
               </label>
               <select
+                id={`${formId}-roadmap-idea`}
                 value={selectedIdeaId}
                 onChange={(e) => setSelectedIdeaId(e.target.value)}
                 className="w-full rounded-lg border border-border-hairline bg-surface-subtle px-3 py-2 text-xs text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
@@ -233,10 +238,14 @@ export function RoadmapPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-ink-primary mb-1">
+              <label
+                htmlFor={`${formId}-roadmap-report`}
+                className="block text-xs font-semibold text-ink-primary mb-1"
+              >
                 Or From Validation Report
               </label>
               <select
+                id={`${formId}-roadmap-report`}
                 value={selectedReportId}
                 onChange={(e) => setSelectedReportId(e.target.value)}
                 className="w-full rounded-lg border border-border-hairline bg-surface-subtle px-3 py-2 text-xs text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
@@ -384,10 +393,11 @@ export function RoadmapPage() {
                   <button
                     type="button"
                     onClick={() => handleDeletePlan(activePlan.id)}
+                    aria-label="Delete active roadmap"
                     className="p-2 text-ink-muted hover:text-red-600 rounded-lg border border-border-hairline hover:bg-red-50 dark:hover:bg-red-950/20 transition-colors"
                     title="Delete Roadmap"
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -549,6 +559,7 @@ export function RoadmapPage() {
                                   {task.priority}
                                 </span>
                                 <select
+                                  aria-label={`Change status for ${task.title}`}
                                   value={task.status}
                                   onChange={(e) =>
                                     handleTaskStatusChange(task.id, e.target.value as TaskStatus)

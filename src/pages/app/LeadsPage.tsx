@@ -13,7 +13,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { AppShell } from '../../components/app/AppShell.tsx';
 import {
@@ -136,6 +136,7 @@ function recomputeSummary(items: LeadRecord[]): LeadSummary {
 type SortKey = 'name' | 'company' | 'source' | 'status' | 'updatedAt';
 
 export function LeadsPage() {
+  const formId = useId();
   const [leads, setLeads] = useState<LeadRecord[]>([]);
   const [summary, setSummary] = useState<LeadSummary | null>(null);
   const [sources, setSources] = useState<string[]>([]);
@@ -610,10 +611,14 @@ export function LeadsPage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-medium text-ink-primary mb-1.5">
+                <label
+                  htmlFor={`${formId}-csv-file`}
+                  className="block text-xs font-medium text-ink-primary mb-1.5"
+                >
                   Select CSV File (.csv, max 2 MB)
                 </label>
                 <input
+                  id={`${formId}-csv-file`}
                   type="file"
                   accept=".csv,text/csv"
                   onChange={(e) => void handleCsvFileSelect(e)}
@@ -627,10 +632,14 @@ export function LeadsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-ink-primary mb-1.5">
+                <label
+                  htmlFor={`${formId}-csv-idea`}
+                  className="block text-xs font-medium text-ink-primary mb-1.5"
+                >
                   Link Imported Leads to Idea (Optional)
                 </label>
                 <select
+                  id={`${formId}-csv-idea`}
                   value={csvIdeaId}
                   onChange={(e) => setCsvIdeaId(e.target.value)}
                   className="h-10 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 text-sm"
@@ -669,10 +678,14 @@ export function LeadsPage() {
                       ] as const
                     ).map(([fieldKey, label]) => (
                       <div key={fieldKey}>
-                        <label className="block text-[11px] font-medium text-ink-secondary mb-1">
+                        <label
+                          htmlFor={`${formId}-csv-map-${fieldKey}`}
+                          className="block text-[11px] font-medium text-ink-secondary mb-1"
+                        >
                           {label}
                         </label>
                         <select
+                          id={`${formId}-csv-map-${fieldKey}`}
                           required={fieldKey === 'name'}
                           value={csvMapping[fieldKey] ?? ''}
                           onChange={(e) =>
@@ -790,8 +803,11 @@ export function LeadsPage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <div>
-                <label className="block text-xs font-medium text-ink-primary mb-1">Name *</label>
+                <label htmlFor={`${formId}-lead-name`} className="block text-xs font-medium text-ink-primary mb-1">
+                  Name *
+                </label>
                 <input
+                  id={`${formId}-lead-name`}
                   required
                   value={form.name}
                   onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
@@ -800,8 +816,11 @@ export function LeadsPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-ink-primary mb-1">Email</label>
+                <label htmlFor={`${formId}-lead-email`} className="block text-xs font-medium text-ink-primary mb-1">
+                  Email
+                </label>
                 <input
+                  id={`${formId}-lead-email`}
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
@@ -810,8 +829,11 @@ export function LeadsPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-ink-primary mb-1">Phone</label>
+                <label htmlFor={`${formId}-lead-phone`} className="block text-xs font-medium text-ink-primary mb-1">
+                  Phone
+                </label>
                 <input
+                  id={`${formId}-lead-phone`}
                   value={form.phone}
                   onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
                   placeholder="+91 98200 12345"
@@ -819,8 +841,11 @@ export function LeadsPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-ink-primary mb-1">Company</label>
+                <label htmlFor={`${formId}-lead-company`} className="block text-xs font-medium text-ink-primary mb-1">
+                  Company
+                </label>
                 <input
+                  id={`${formId}-lead-company`}
                   value={form.company}
                   onChange={(e) => setForm((p) => ({ ...p, company: e.target.value }))}
                   placeholder="e.g. Sahyadri Dairy Cold Room"
@@ -828,8 +853,11 @@ export function LeadsPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-ink-primary mb-1">Source</label>
+                <label htmlFor={`${formId}-lead-source`} className="block text-xs font-medium text-ink-primary mb-1">
+                  Source
+                </label>
                 <input
+                  id={`${formId}-lead-source`}
                   value={form.source}
                   onChange={(e) => setForm((p) => ({ ...p, source: e.target.value }))}
                   placeholder="Manual / Referral / LinkedIn / Event"
@@ -837,8 +865,11 @@ export function LeadsPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-ink-primary mb-1">Stage</label>
+                <label htmlFor={`${formId}-lead-stage`} className="block text-xs font-medium text-ink-primary mb-1">
+                  Stage
+                </label>
                 <select
+                  id={`${formId}-lead-stage`}
                   value={form.status}
                   onChange={(e) => setForm((p) => ({ ...p, status: e.target.value as LeadStage }))}
                   className="h-10 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 text-sm"
@@ -854,10 +885,11 @@ export function LeadsPage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-medium text-ink-primary mb-1">
+                <label htmlFor={`${formId}-lead-idea`} className="block text-xs font-medium text-ink-primary mb-1">
                   Linked Idea (Optional)
                 </label>
                 <select
+                  id={`${formId}-lead-idea`}
                   value={form.ideaId}
                   onChange={(e) => setForm((p) => ({ ...p, ideaId: e.target.value }))}
                   className="h-10 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 text-sm"
@@ -871,8 +903,11 @@ export function LeadsPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-ink-primary mb-1">Notes</label>
+                <label htmlFor={`${formId}-lead-notes`} className="block text-xs font-medium text-ink-primary mb-1">
+                  Notes
+                </label>
                 <input
+                  id={`${formId}-lead-notes`}
                   value={form.notes}
                   onChange={(e) => setForm((p) => ({ ...p, notes: e.target.value }))}
                   placeholder="Initial context or qualification details"
@@ -903,6 +938,7 @@ export function LeadsPage() {
               />
               <input
                 type="search"
+                aria-label="Search leads"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search name, email, company, notes..."
@@ -1272,6 +1308,7 @@ export function LeadsPage() {
 
             <form onSubmit={(e) => void handleAddTimelineNote(e)} className="flex gap-2">
               <input
+                aria-label="Timeline note content"
                 value={newNoteText}
                 onChange={(e) => setNewNoteText(e.target.value)}
                 placeholder="Log a call summary, next step, or qualification observation..."

@@ -14,7 +14,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { AppShell } from '../../components/app/AppShell.tsx';
 import { Modal } from '../../components/ui/Modal.tsx';
 import { EmptyState, ErrorState, SkeletonCard } from '../../components/ui/States.tsx';
@@ -58,6 +58,7 @@ function isDueSoon(dueDateStr: string | null): boolean {
 }
 
 export function TasksPage() {
+  const formId = useId();
   const [tasks, setTasks] = useState<TaskRecord[]>([]);
   const [ideas, setIdeas] = useState<Array<{ id: string; title: string }>>([]);
   const [loading, setLoading] = useState(true);
@@ -280,9 +281,10 @@ export function TasksPage() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-1 items-center gap-3">
             <div className="relative flex-1 max-w-md">
-              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-muted" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-muted" aria-hidden="true" />
               <input
                 type="text"
+                aria-label="Search tasks"
                 placeholder="Search tasks, outcomes, notes..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -453,10 +455,11 @@ export function TasksPage() {
                         });
                         setModalOpen(true);
                       }}
+                      aria-label={`Add task to ${columnTitle}`}
                       className="p-1 text-ink-muted hover:text-ink-primary rounded hover:bg-surface-canvas"
                       title={`Add task to ${columnTitle}`}
                     >
-                      <Plus className="h-4 w-4" />
+                      <Plus className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
 
@@ -626,16 +629,23 @@ export function TasksPage() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
+                aria-label="Close task modal"
                 className="rounded-lg p-1 text-ink-muted hover:bg-surface-subtle hover:text-ink-primary"
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             <form onSubmit={handleSubmitModal} className="mt-5 space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-ink-primary">Task Title *</label>
+                <label
+                  htmlFor={`${formId}-task-title`}
+                  className="block text-xs font-semibold text-ink-primary"
+                >
+                  Task Title *
+                </label>
                 <input
+                  id={`${formId}-task-title`}
                   type="text"
                   required
                   placeholder="e.g. Conduct 15 customer discovery interviews"
@@ -646,8 +656,14 @@ export function TasksPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-ink-primary">Description</label>
+                <label
+                  htmlFor={`${formId}-task-description`}
+                  className="block text-xs font-semibold text-ink-primary"
+                >
+                  Description
+                </label>
                 <textarea
+                  id={`${formId}-task-description`}
                   rows={3}
                   placeholder="Step-by-step guidance, context, or instructions..."
                   value={formData.description}
@@ -658,8 +674,14 @@ export function TasksPage() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="block text-xs font-semibold text-ink-primary">Priority</label>
+                  <label
+                    htmlFor={`${formId}-task-priority`}
+                    className="block text-xs font-semibold text-ink-primary"
+                  >
+                    Priority
+                  </label>
                   <select
+                    id={`${formId}-task-priority`}
                     value={formData.priority}
                     onChange={(e) => setFormData({ ...formData, priority: e.target.value as TaskPriority })}
                     className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
@@ -673,8 +695,14 @@ export function TasksPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-ink-primary">Status</label>
+                  <label
+                    htmlFor={`${formId}-task-status`}
+                    className="block text-xs font-semibold text-ink-primary"
+                  >
+                    Status
+                  </label>
                   <select
+                    id={`${formId}-task-status`}
                     value={formData.status}
                     onChange={(e) => setFormData({ ...formData, status: e.target.value as TaskStatus })}
                     className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
@@ -688,8 +716,14 @@ export function TasksPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-ink-primary">Linked Idea</label>
+                  <label
+                    htmlFor={`${formId}-task-idea`}
+                    className="block text-xs font-semibold text-ink-primary"
+                  >
+                    Linked Idea
+                  </label>
                   <select
+                    id={`${formId}-task-idea`}
                     value={formData.ideaId || ''}
                     onChange={(e) => setFormData({ ...formData, ideaId: e.target.value || null })}
                     className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
@@ -706,8 +740,14 @@ export function TasksPage() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-ink-primary">Start Date</label>
+                  <label
+                    htmlFor={`${formId}-task-start`}
+                    className="block text-xs font-semibold text-ink-primary"
+                  >
+                    Start Date
+                  </label>
                   <input
+                    id={`${formId}-task-start`}
                     type="date"
                     value={formData.startDate || ''}
                     onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
@@ -715,8 +755,14 @@ export function TasksPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-ink-primary">Due Date</label>
+                  <label
+                    htmlFor={`${formId}-task-due`}
+                    className="block text-xs font-semibold text-ink-primary"
+                  >
+                    Due Date
+                  </label>
                   <input
+                    id={`${formId}-task-due`}
                     type="date"
                     value={formData.dueDate || ''}
                     onChange={(e) => setFormData({ ...formData, dueDate: e.target.value })}
@@ -726,8 +772,14 @@ export function TasksPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-ink-primary">Expected Outcome</label>
+                <label
+                  htmlFor={`${formId}-task-outcome`}
+                  className="block text-xs font-semibold text-ink-primary"
+                >
+                  Expected Outcome
+                </label>
                 <input
+                  id={`${formId}-task-outcome`}
                   type="text"
                   placeholder="e.g. 15 completed interviews and top 3 validated pain points"
                   value={formData.expectedOutcome}
@@ -737,8 +789,14 @@ export function TasksPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-ink-primary">Notes</label>
+                <label
+                  htmlFor={`${formId}-task-notes`}
+                  className="block text-xs font-semibold text-ink-primary"
+                >
+                  Notes
+                </label>
                 <textarea
+                  id={`${formId}-task-notes`}
                   rows={2}
                   placeholder="Helpful links, blockers, or tools..."
                   value={formData.notes}

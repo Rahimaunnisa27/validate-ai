@@ -17,7 +17,7 @@ import {
   Wallet,
   X,
 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -63,6 +63,7 @@ function formatInr(value: number): string {
 }
 
 export function ExpensesPage() {
+  const formId = useId();
   const [expenses, setExpenses] = useState<ExpenseRecord[]>([]);
   const [summary, setSummary] = useState<ExpenseSummary | null>(null);
   const [budgetComparison, setBudgetComparison] = useState<BudgetVsActualComparison[]>([]);
@@ -546,18 +547,20 @@ export function ExpensesPage() {
                             <button
                               type="button"
                               onClick={() => handleOpenEditExpense(exp)}
+                              aria-label={`Edit expense ${exp.description || exp.category}`}
                               className="p-1 text-ink-muted hover:text-ink-primary rounded"
                               title="Edit"
                             >
-                              <Pencil className="h-3.5 w-3.5" />
+                              <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>
                             <button
                               type="button"
                               onClick={() => handleDeleteExpense(exp.id)}
+                              aria-label={`Delete expense ${exp.description || exp.category}`}
                               className="p-1 text-ink-muted hover:text-red-600 rounded ml-1"
                               title="Delete"
                             >
-                              <Trash2 className="h-3.5 w-3.5" />
+                              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>
                           </td>
                         </tr>
@@ -586,18 +589,23 @@ export function ExpensesPage() {
               <button
                 type="button"
                 onClick={() => setExpenseModalOpen(false)}
+                aria-label="Close expense modal"
                 className="rounded-lg p-1 text-ink-muted hover:bg-surface-subtle"
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             <form onSubmit={handleSaveExpense} className="mt-4 space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-ink-primary">
+                <label
+                  htmlFor={`${formId}-exp-amount`}
+                  className="block text-xs font-semibold text-ink-primary"
+                >
                   Amount (INR) *
                 </label>
                 <input
+                  id={`${formId}-exp-amount`}
                   type="number"
                   min="1"
                   step="any"
@@ -611,8 +619,14 @@ export function ExpensesPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-ink-primary">Category *</label>
+                <label
+                  htmlFor={`${formId}-exp-category`}
+                  className="block text-xs font-semibold text-ink-primary"
+                >
+                  Category *
+                </label>
                 <select
+                  id={`${formId}-exp-category`}
                   value={expenseForm.category}
                   onChange={(e) =>
                     setExpenseForm({ ...expenseForm, category: e.target.value as ExpenseCategory })
@@ -629,8 +643,14 @@ export function ExpensesPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-ink-primary">Date *</label>
+                  <label
+                    htmlFor={`${formId}-exp-date`}
+                    className="block text-xs font-semibold text-ink-primary"
+                  >
+                    Date *
+                  </label>
                   <input
+                    id={`${formId}-exp-date`}
                     type="date"
                     required
                     value={expenseForm.date}
@@ -639,10 +659,14 @@ export function ExpensesPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-ink-primary">
+                  <label
+                    htmlFor={`${formId}-exp-method`}
+                    className="block text-xs font-semibold text-ink-primary"
+                  >
                     Payment Method
                   </label>
                   <select
+                    id={`${formId}-exp-method`}
                     value={expenseForm.paymentMethod}
                     onChange={(e) =>
                       setExpenseForm({
@@ -662,8 +686,14 @@ export function ExpensesPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-ink-primary">Description</label>
+                <label
+                  htmlFor={`${formId}-exp-description`}
+                  className="block text-xs font-semibold text-ink-primary"
+                >
+                  Description
+                </label>
                 <input
+                  id={`${formId}-exp-description`}
                   type="text"
                   placeholder="e.g. AWS monthly cloud hosting or Google Workspace"
                   value={expenseForm.description}
@@ -706,16 +736,23 @@ export function ExpensesPage() {
               <button
                 type="button"
                 onClick={() => setBudgetModalOpen(false)}
+                aria-label="Close budget modal"
                 className="rounded-lg p-1 text-ink-muted hover:bg-surface-subtle"
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             <form onSubmit={handleSaveBudget} className="mt-4 space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-ink-primary">Category *</label>
+                <label
+                  htmlFor={`${formId}-budget-category`}
+                  className="block text-xs font-semibold text-ink-primary"
+                >
+                  Category *
+                </label>
                 <select
+                  id={`${formId}-budget-category`}
                   value={budgetForm.category}
                   onChange={(e) =>
                     setBudgetForm({ ...budgetForm, category: e.target.value as ExpenseCategory })
@@ -731,8 +768,14 @@ export function ExpensesPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-ink-primary">Month *</label>
+                <label
+                  htmlFor={`${formId}-budget-month`}
+                  className="block text-xs font-semibold text-ink-primary"
+                >
+                  Month *
+                </label>
                 <input
+                  id={`${formId}-budget-month`}
                   type="month"
                   required
                   value={budgetForm.month}
@@ -742,10 +785,14 @@ export function ExpensesPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-ink-primary">
+                <label
+                  htmlFor={`${formId}-budget-amount`}
+                  className="block text-xs font-semibold text-ink-primary"
+                >
                   Budget Amount (INR) *
                 </label>
                 <input
+                  id={`${formId}-budget-amount`}
                   type="number"
                   min="1"
                   step="any"
