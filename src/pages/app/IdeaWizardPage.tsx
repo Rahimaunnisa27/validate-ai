@@ -430,12 +430,12 @@ export function IdeaWizardPage() {
         <div className="space-y-6">
           {/* Progress Stepper */}
           <nav aria-label="Idea submission steps" className="rounded-xl border border-border-hairline bg-surface-canvas p-4">
-            <ol className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+            <ol className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-6">
               {STEPS.map((s) => {
                 const isActive = step === s.id;
                 const isCompleted = step > s.id;
                 return (
-                  <li key={s.id}>
+                  <li key={s.id} className="min-w-0">
                     <button
                       type="button"
                       onClick={() => {
@@ -1126,7 +1126,7 @@ export function IdeaWizardPage() {
             )}
 
             {/* Navigation Footer */}
-            <div className="mt-8 flex items-center justify-between border-t border-border-hairline pt-6">
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border-hairline pt-6">
               <button
                 type="button"
                 disabled={step === 1}

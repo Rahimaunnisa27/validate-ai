@@ -294,7 +294,7 @@ export function TasksPage() {
         <button
           type="button"
           onClick={handleOpenCreate}
-          className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-primary/90 transition-colors"
+          className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-2 rounded-lg bg-brand-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-primary/90 transition-colors whitespace-nowrap"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           Create Task
@@ -304,7 +304,7 @@ export function TasksPage() {
       <div className="space-y-6">
         {/* Header & Controls */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-1 items-center gap-3">
+          <div className="flex flex-col sm:flex-row flex-1 sm:items-center gap-3">
             <div className="relative flex-1 max-w-md">
               <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-muted" aria-hidden="true" />
               <input
@@ -316,7 +316,7 @@ export function TasksPage() {
                 className="w-full rounded-lg border border-border-hairline bg-surface-canvas py-2 pl-9 pr-4 text-sm text-ink-primary placeholder:text-ink-muted focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
               />
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Filter className="h-4 w-4 text-ink-muted hidden sm:inline" />
               <select
                 value={filterPriority}
@@ -483,7 +483,7 @@ export function TasksPage() {
                         setModalOpen(true);
                       }}
                       aria-label={`Add task to ${columnTitle}`}
-                      className="p-1 text-ink-muted hover:text-ink-primary rounded hover:bg-surface-canvas"
+                      className="inline-flex h-11 w-11 sm:h-auto sm:w-auto items-center justify-center p-1 text-ink-muted hover:text-ink-primary rounded hover:bg-surface-canvas"
                       title={`Add task to ${columnTitle}`}
                     >
                       <Plus className="h-4 w-4" aria-hidden="true" />
@@ -533,7 +533,7 @@ export function TasksPage() {
                                   onClick={() =>
                                     setActiveMenuId(activeMenuId === task.id ? null : task.id)
                                   }
-                                  className="p-1 text-ink-muted hover:text-ink-primary rounded hover:bg-surface-subtle"
+                                  className="inline-flex h-11 w-11 sm:h-auto sm:w-auto items-center justify-center p-1 text-ink-muted hover:text-ink-primary rounded hover:bg-surface-subtle"
                                   title="Task actions"
                                 >
                                   <MoreVertical className="h-4 w-4" aria-hidden="true" />
@@ -542,7 +542,7 @@ export function TasksPage() {
                                   <div
                                     role="menu"
                                     aria-label={`Actions for ${task.title}`}
-                                    className="absolute right-0 top-7 z-20 w-44 rounded-lg border border-border-hairline bg-surface-canvas p-1 shadow-lg text-xs"
+                                    className="absolute right-0 top-11 sm:top-7 z-20 w-44 rounded-lg border border-border-hairline bg-surface-canvas p-1 shadow-lg text-xs"
                                   >
                                     <div className="px-2 py-1 font-semibold text-[10px] uppercase text-ink-muted">
                                       Move to...
@@ -556,7 +556,7 @@ export function TasksPage() {
                                           setActiveMenuId(null);
                                           handleStatusChange(task.id, s);
                                         }}
-                                        className="w-full text-left px-2 py-1.5 rounded hover:bg-surface-subtle text-ink-primary"
+                                        className="w-full min-h-[44px] sm:min-h-0 text-left px-2 py-1.5 rounded hover:bg-surface-subtle text-ink-primary flex items-center"
                                       >
                                         {TASK_STATUS_LABELS[s]}
                                       </button>
@@ -569,7 +569,7 @@ export function TasksPage() {
                                         setActiveMenuId(null);
                                         handleOpenEdit(task);
                                       }}
-                                      className="w-full text-left px-2 py-1.5 rounded hover:bg-surface-subtle text-ink-primary flex items-center gap-1.5"
+                                      className="w-full min-h-[44px] sm:min-h-0 text-left px-2 py-1.5 rounded hover:bg-surface-subtle text-ink-primary flex items-center gap-1.5"
                                     >
                                       <Pencil className="h-3.5 w-3.5" aria-hidden="true" /> Edit task
                                     </button>
@@ -580,7 +580,7 @@ export function TasksPage() {
                                         setActiveMenuId(null);
                                         handleDelete(task.id);
                                       }}
-                                      className="w-full text-left px-2 py-1.5 rounded hover:bg-red-50 text-red-600 dark:hover:bg-red-950/30 flex items-center gap-1.5"
+                                      className="w-full min-h-[44px] sm:min-h-0 text-left px-2 py-1.5 rounded hover:bg-red-50 text-red-600 dark:hover:bg-red-950/30 flex items-center gap-1.5"
                                     >
                                       <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Delete
                                     </button>
@@ -638,7 +638,7 @@ export function TasksPage() {
                                     task.status === 'completed' ? 'todo' : 'completed',
                                   );
                                 }}
-                                className={`inline-flex items-center gap-1 text-[11px] font-medium transition-colors ${
+                                className={`inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 text-[11px] font-medium transition-colors ${
                                   task.status === 'completed'
                                     ? 'text-emerald-700 dark:text-emerald-300'
                                     : 'text-ink-muted hover:text-brand-primary'
@@ -677,7 +677,7 @@ export function TasksPage() {
                 type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label="Close task modal"
-                className="rounded-lg p-1 text-ink-muted hover:bg-surface-subtle hover:text-ink-primary"
+                className="inline-flex h-11 w-11 sm:h-auto sm:w-auto items-center justify-center rounded-lg p-1 text-ink-muted hover:bg-surface-subtle hover:text-ink-primary"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>

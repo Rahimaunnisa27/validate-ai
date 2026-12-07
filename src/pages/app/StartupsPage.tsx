@@ -157,7 +157,7 @@ export function StartupsPage() {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover transition-colors whitespace-nowrap"
+          className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover transition-colors whitespace-nowrap"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
           New Startup
@@ -255,7 +255,7 @@ export function StartupsPage() {
                   )}
                 </div>
 
-                <div className="flex items-center justify-between border-t border-border-hairline pt-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border-hairline pt-4">
                   <div>
                     {st.website ? (
                       <a
@@ -312,7 +312,7 @@ export function StartupsPage() {
                 type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label="Close modal"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted hover:bg-surface-subtle"
+                className="inline-flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-lg text-ink-muted hover:bg-surface-subtle"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

@@ -503,7 +503,7 @@ export function LeadsPage() {
             type="button"
             onClick={() => void handleExportCsv()}
             disabled={leads.length === 0}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border-hairline bg-surface-canvas px-3 text-xs font-medium text-ink-primary hover:bg-surface-subtle disabled:opacity-50 whitespace-nowrap"
+            className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-lg border border-border-hairline bg-surface-canvas px-3 text-xs font-medium text-ink-primary hover:bg-surface-subtle disabled:opacity-50 whitespace-nowrap"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             Export CSV
@@ -514,7 +514,7 @@ export function LeadsPage() {
               setShowCsvPanel((prev) => !prev);
               setShowForm(false);
             }}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border-hairline bg-surface-canvas px-3 text-xs font-medium text-ink-primary hover:bg-surface-subtle whitespace-nowrap"
+            className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-lg border border-border-hairline bg-surface-canvas px-3 text-xs font-medium text-ink-primary hover:bg-surface-subtle whitespace-nowrap"
           >
             <Upload className="h-3.5 w-3.5" aria-hidden="true" />
             Import CSV
@@ -522,7 +522,7 @@ export function LeadsPage() {
           <button
             type="button"
             onClick={handleOpenNew}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover transition-colors whitespace-nowrap"
+            className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover transition-colors whitespace-nowrap"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             Add Lead
@@ -602,7 +602,7 @@ export function LeadsPage() {
               <button
                 type="button"
                 onClick={() => setShowCsvPanel(false)}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border-hairline text-ink-secondary hover:bg-surface-subtle"
+                className="inline-flex h-11 w-11 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg border border-border-hairline text-ink-secondary hover:bg-surface-subtle"
                 aria-label="Close CSV import panel"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -794,7 +794,7 @@ export function LeadsPage() {
               <button
                 type="button"
                 onClick={() => setShowForm(false)}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border-hairline text-ink-secondary hover:bg-surface-subtle"
+                className="inline-flex h-11 w-11 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg border border-border-hairline text-ink-secondary hover:bg-surface-subtle"
                 aria-label="Close lead form"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -975,11 +975,11 @@ export function LeadsPage() {
             </select>
           </div>
 
-          <div className="flex items-center gap-1 rounded-lg bg-surface-subtle p-1">
+          <div className="flex flex-wrap max-w-full items-center gap-1 rounded-lg bg-surface-subtle p-1">
             <button
               type="button"
               onClick={() => setViewMode('kanban')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center min-h-[44px] sm:min-h-0 gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                 viewMode === 'kanban'
                   ? 'bg-surface-canvas text-ink-primary shadow-sm'
                   : 'text-ink-secondary hover:text-ink-primary'
@@ -991,7 +991,7 @@ export function LeadsPage() {
             <button
               type="button"
               onClick={() => setViewMode('list')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center min-h-[44px] sm:min-h-0 gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                 viewMode === 'list'
                   ? 'bg-surface-canvas text-ink-primary shadow-sm'
                   : 'text-ink-secondary hover:text-ink-primary'
@@ -1087,7 +1087,7 @@ export function LeadsPage() {
                                 type="button"
                                 onClick={() => handleOpenEdit(lead)}
                                 aria-label={`Edit ${lead.name}`}
-                                className="rounded p-1 text-ink-muted hover:bg-surface-canvas hover:text-ink-primary"
+                                className="inline-flex h-11 w-11 sm:h-auto sm:w-auto items-center justify-center rounded p-1 text-ink-muted hover:bg-surface-canvas hover:text-ink-primary"
                               >
                                 <Edit3 className="h-3 w-3" aria-hidden="true" />
                               </button>
@@ -1095,7 +1095,7 @@ export function LeadsPage() {
                                 type="button"
                                 onClick={() => setDeleteTarget(lead)}
                                 aria-label={`Delete ${lead.name}`}
-                                className="rounded p-1 text-ink-muted hover:bg-surface-canvas hover:text-semantic-danger"
+                                className="inline-flex h-11 w-11 sm:h-auto sm:w-auto items-center justify-center rounded p-1 text-ink-muted hover:bg-surface-canvas hover:text-semantic-danger"
                               >
                                 <Trash2 className="h-3 w-3" aria-hidden="true" />
                               </button>
@@ -1117,7 +1117,7 @@ export function LeadsPage() {
                               onChange={(e) =>
                                 void handleMoveStage(lead.id, e.target.value as LeadStage)
                               }
-                              className="h-7 flex-1 rounded border border-border-hairline bg-surface-canvas px-1.5 text-[11px] text-ink-primary"
+                              className="h-11 sm:h-7 flex-1 min-w-0 rounded border border-border-hairline bg-surface-canvas px-1.5 text-[11px] text-ink-primary"
                             >
                               {LEAD_STAGES.map((s) => (
                                 <option key={s} value={s}>
@@ -1128,7 +1128,7 @@ export function LeadsPage() {
                             <button
                               type="button"
                               onClick={() => void openLeadTimeline(lead.id)}
-                              className="inline-flex h-7 items-center gap-1 rounded border border-border-hairline bg-surface-canvas px-2 text-[11px] text-ink-secondary hover:text-ink-primary tabular-nums"
+                              className="inline-flex h-11 sm:h-7 items-center gap-1 rounded border border-border-hairline bg-surface-canvas px-2 text-[11px] text-ink-secondary hover:text-ink-primary tabular-nums"
                             >
                               <MessageSquarePlus className="h-3 w-3" aria-hidden="true" />
                               {lead.notesCount}
@@ -1306,13 +1306,13 @@ export function LeadsPage() {
               </div>
             )}
 
-            <form onSubmit={(e) => void handleAddTimelineNote(e)} className="flex gap-2">
+            <form onSubmit={(e) => void handleAddTimelineNote(e)} className="flex flex-wrap sm:flex-nowrap gap-2">
               <input
                 aria-label="Timeline note content"
                 value={newNoteText}
                 onChange={(e) => setNewNoteText(e.target.value)}
                 placeholder="Log a call summary, next step, or qualification observation..."
-                className="h-10 flex-1 rounded-lg border border-border-hairline bg-surface-canvas px-3 text-sm"
+                className="h-10 min-w-0 flex-1 rounded-lg border border-border-hairline bg-surface-canvas px-3 text-sm"
               />
               <button
                 type="submit"

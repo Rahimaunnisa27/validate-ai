@@ -172,10 +172,10 @@ export function ReportViewerPage() {
       title={report ? `${report.ideaTitle}` : 'Validation Report'}
       breadcrumb="Workspace / Validation Reports / Viewer"
       action={
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Link
             to="/reports"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border-hairline bg-surface-canvas px-3 text-xs font-medium text-ink-primary hover:bg-surface-subtle"
+            className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-lg border border-border-hairline bg-surface-canvas px-3 text-xs font-medium text-ink-primary hover:bg-surface-subtle whitespace-nowrap"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             All Reports
@@ -185,7 +185,7 @@ export function ReportViewerPage() {
               type="button"
               disabled={downloadingPdf}
               onClick={handleDownloadPdf}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover disabled:opacity-50"
+              className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover disabled:opacity-50 whitespace-nowrap"
             >
               {downloadingPdf ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -344,7 +344,7 @@ export function ReportViewerPage() {
                       key={s.step}
                       className="flex items-start justify-between gap-3 rounded-lg border border-border-hairline bg-surface-subtle px-3.5 py-2.5 text-xs"
                     >
-                      <div className="flex items-start gap-2.5">
+                      <div className="flex items-start gap-2.5 min-w-0">
                         {stepStatus === 'completed' ? (
                           <CheckCircle2
                             className="h-4 w-4 text-semantic-success shrink-0 mt-0.5"
@@ -647,7 +647,7 @@ export function ReportViewerPage() {
                   id="section-sources"
                   className="rounded-xl border border-border-hairline bg-surface-canvas p-6 space-y-4 scroll-mt-24"
                 >
-                  <div className="flex items-center justify-between gap-3 border-b border-border-hairline pb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-hairline pb-3">
                     <h3 className="font-display text-base font-bold text-ink-primary">
                       Research Sources & Citations
                     </h3>

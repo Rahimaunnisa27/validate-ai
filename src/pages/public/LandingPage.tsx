@@ -399,7 +399,7 @@ export function LandingPage() {
               <div
                 role="tablist"
                 aria-label="Sample report sections"
-                className="inline-flex items-center gap-1 rounded-lg bg-surface-subtle p-1 border border-border-hairline self-start"
+                className="inline-flex flex-wrap max-w-full items-center gap-1 rounded-lg bg-surface-subtle p-1 border border-border-hairline self-start"
               >
                 {SAMPLE_TABS.map((tab) => (
                   <button
@@ -408,7 +408,7 @@ export function LandingPage() {
                     role="tab"
                     aria-selected={activeTab === tab}
                     onClick={() => setActiveTab(tab)}
-                    className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                    className={`inline-flex items-center min-h-[44px] sm:min-h-0 rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                       activeTab === tab
                         ? 'bg-surface-canvas text-ink-primary shadow-sm'
                         : 'text-ink-secondary hover:text-ink-primary'

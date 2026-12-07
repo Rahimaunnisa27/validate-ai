@@ -130,7 +130,7 @@ export function IdeaDetailPage() {
       action={
         <Link
           to="/ideas"
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border-hairline bg-surface-canvas px-3 text-xs font-medium text-ink-primary hover:bg-surface-subtle"
+          className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-lg border border-border-hairline bg-surface-canvas px-3 text-xs font-medium text-ink-primary hover:bg-surface-subtle whitespace-nowrap"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           All Ideas
@@ -171,7 +171,7 @@ export function IdeaDetailPage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
               <Link
                 to={`/ideas/${idea.id}/edit`}
                 className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border-hairline px-3.5 text-xs font-medium text-ink-primary hover:bg-surface-subtle"
@@ -287,9 +287,9 @@ export function IdeaDetailPage() {
                   {ideaReports.map((rep) => (
                     <div
                       key={rep.id}
-                      className="px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs"
+                      className="px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs"
                     >
-                      <div className="flex items-center gap-2 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 min-w-0">
                         <FileCheck2 className="h-3.5 w-3.5 text-brand-primary shrink-0" aria-hidden="true" />
                         <span className="font-medium text-ink-primary truncate">{rep.planName}</span>
                         <span className="text-ink-muted">·</span>
@@ -359,7 +359,7 @@ export function IdeaDetailPage() {
               <h3 className="text-sm font-semibold text-ink-primary border-b border-border-hairline pb-3">
                 Financial Inputs (INR)
               </h3>
-              <dl className="grid grid-cols-2 gap-4">
+              <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field
                   label="Initial Capital"
                   value={
@@ -382,7 +382,7 @@ export function IdeaDetailPage() {
                   label="Monthly Burn"
                   value={idea.financials.monthlyBurnInr ? `₹${idea.financials.monthlyBurnInr}` : null}
                 />
-                <div className="col-span-2">
+                <div className="sm:col-span-2">
                   <Field label="Revenue Model Notes" value={idea.financials.revenueModelNotes} />
                 </div>
               </dl>

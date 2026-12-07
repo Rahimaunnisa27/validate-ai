@@ -57,7 +57,7 @@ export function IdeasListPage() {
       action={
         <Link
           to="/ideas/new"
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover transition-colors whitespace-nowrap"
+          className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover transition-colors whitespace-nowrap"
         >
           <FilePlus2 className="h-3.5 w-3.5" aria-hidden="true" />
           New Idea
@@ -66,7 +66,7 @@ export function IdeasListPage() {
     >
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="inline-flex items-center gap-1 rounded-lg bg-surface-canvas p-1 border border-border-hairline">
+          <div className="inline-flex flex-wrap max-w-full items-center gap-1 rounded-lg bg-surface-canvas p-1 border border-border-hairline">
             {(
               [
                 { key: 'all', label: 'All Ideas' },
@@ -78,7 +78,7 @@ export function IdeasListPage() {
                 key={tab.key}
                 type="button"
                 onClick={() => setFilter(tab.key)}
-                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                className={`inline-flex items-center min-h-[44px] sm:min-h-0 rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                   filter === tab.key
                     ? 'bg-brand-primary text-white'
                     : 'text-ink-secondary hover:text-ink-primary'
@@ -186,7 +186,7 @@ export function IdeasListPage() {
                             type="button"
                             onClick={() => setDeleteTarget(idea)}
                             aria-label={`Delete ${idea.title}`}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border-hairline text-semantic-danger hover:bg-semantic-danger/5"
+                            className="inline-flex h-11 w-11 sm:h-8 sm:w-8 items-center justify-center rounded-lg border border-border-hairline text-semantic-danger hover:bg-semantic-danger/5"
                           >
                             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>

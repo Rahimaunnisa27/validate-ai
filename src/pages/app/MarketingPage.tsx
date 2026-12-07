@@ -237,7 +237,7 @@ export function MarketingPage() {
         <button
           type="button"
           onClick={() => setShowForm((prev) => !prev)}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover transition-colors whitespace-nowrap"
+          className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover transition-colors whitespace-nowrap"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
           {showForm ? 'Hide Generator' : 'New Strategy'}
@@ -392,7 +392,7 @@ export function MarketingPage() {
                       key={ch}
                       type="button"
                       onClick={() => toggleChannel(ch)}
-                      className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                      className={`inline-flex items-center min-h-[44px] sm:min-h-0 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                         active
                           ? 'border-brand-primary bg-brand-primary/10 text-brand-primary'
                           : 'border-border-hairline bg-surface-subtle text-ink-secondary hover:text-ink-primary'
@@ -568,7 +568,7 @@ export function MarketingPage() {
                         Budget Allocation (% automatically verified &amp; normalized to 100% on save)
                       </label>
                       {editStrategy.budgetAllocation.map((row, idx) => (
-                        <div key={idx} className="grid grid-cols-12 gap-2 items-center">
+                        <div key={idx} className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:items-center">
                           <input
                             value={row.channel}
                             onChange={(e) => {
@@ -576,7 +576,7 @@ export function MarketingPage() {
                               next[idx] = { ...next[idx], channel: e.target.value };
                               setEditStrategy({ ...editStrategy, budgetAllocation: next });
                             }}
-                            className="col-span-6 h-9 rounded-lg border border-border-hairline px-2.5 text-xs"
+                            className="sm:col-span-6 h-9 rounded-lg border border-border-hairline px-2.5 text-xs"
                           />
                           <input
                             type="number"
@@ -594,9 +594,9 @@ export function MarketingPage() {
                               };
                               setEditStrategy({ ...editStrategy, budgetAllocation: next });
                             }}
-                            className="col-span-3 h-9 rounded-lg border border-border-hairline px-2.5 text-xs font-mono tabular-nums"
+                            className="sm:col-span-3 h-9 rounded-lg border border-border-hairline px-2.5 text-xs font-mono tabular-nums"
                           />
-                          <span className="col-span-3 text-xs text-ink-muted font-mono tabular-nums text-right">
+                          <span className="sm:col-span-3 text-xs text-ink-muted font-mono tabular-nums sm:text-right">
                             {formatInr(row.amount)}
                           </span>
                         </div>
@@ -651,7 +651,7 @@ export function MarketingPage() {
 
                     {/* Budget Allocation Table */}
                     <div className="space-y-2.5">
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <h4 className="text-xs font-semibold uppercase tracking-wide text-ink-secondary">
                           Verified Budget Allocation
                         </h4>
@@ -709,7 +709,7 @@ export function MarketingPage() {
                         <div className="space-y-2">
                           {selectedCampaign.strategy.channels.map((ch, idx) => (
                             <div key={idx} className="rounded-lg border border-border-hairline bg-surface-canvas p-3">
-                              <div className="flex items-center justify-between gap-2">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
                                 <span className="text-xs font-semibold text-ink-primary">
                                   {ch.channel}
                                 </span>

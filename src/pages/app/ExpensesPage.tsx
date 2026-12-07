@@ -246,7 +246,7 @@ export function ExpensesPage() {
       title="Expense Tracker"
       breadcrumb="Workspace / Expenses"
       action={
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => {
@@ -257,14 +257,14 @@ export function ExpensesPage() {
               });
               setBudgetModalOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border-hairline bg-surface-canvas px-3.5 py-2 text-xs font-semibold text-ink-primary hover:bg-surface-subtle transition-colors"
+            className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 rounded-lg border border-border-hairline bg-surface-canvas px-3.5 py-2 text-xs font-semibold text-ink-primary hover:bg-surface-subtle transition-colors whitespace-nowrap"
           >
             <Wallet className="h-4 w-4 text-brand-primary" /> Set Budget
           </button>
           <button
             type="button"
             onClick={handleOpenCreateExpense}
-            className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-4 py-2 text-xs font-semibold text-white hover:bg-brand-primary/90 transition-colors shadow-xs"
+            className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-2 rounded-lg bg-brand-primary px-4 py-2 text-xs font-semibold text-white hover:bg-brand-primary/90 transition-colors shadow-xs whitespace-nowrap"
           >
             <Plus className="h-4 w-4" /> Record Expense
           </button>
@@ -274,7 +274,7 @@ export function ExpensesPage() {
       <div className="space-y-6">
         {/* Controls: Month and Category Filter */}
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2">
               <Calendar className="h-4 w-4 text-ink-muted" />
               <input
@@ -466,7 +466,7 @@ export function ExpensesPage() {
 
             {/* Budget vs Actual Comparison Chart */}
             <div className="min-w-0 rounded-xl border border-border-hairline bg-surface-canvas p-5 shadow-2xs">
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div className="flex items-center gap-2">
                   <BarChart3 className="h-4 w-4 text-brand-primary" />
                   <h3 className="font-display text-sm font-bold text-ink-primary">
@@ -581,7 +581,7 @@ export function ExpensesPage() {
                               type="button"
                               onClick={() => handleOpenEditExpense(exp)}
                               aria-label={`Edit expense ${exp.description || exp.category}`}
-                              className="p-1 text-ink-muted hover:text-ink-primary rounded"
+                              className="inline-flex h-11 w-11 sm:h-auto sm:w-auto items-center justify-center p-1 text-ink-muted hover:text-ink-primary rounded"
                               title="Edit"
                             >
                               <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
@@ -590,7 +590,7 @@ export function ExpensesPage() {
                               type="button"
                               onClick={() => handleDeleteExpense(exp.id)}
                               aria-label={`Delete expense ${exp.description || exp.category}`}
-                              className="p-1 text-ink-muted hover:text-red-600 rounded ml-1"
+                              className="inline-flex h-11 w-11 sm:h-auto sm:w-auto items-center justify-center p-1 text-ink-muted hover:text-red-600 rounded ml-1"
                               title="Delete"
                             >
                               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -623,7 +623,7 @@ export function ExpensesPage() {
                 type="button"
                 onClick={() => setExpenseModalOpen(false)}
                 aria-label="Close expense modal"
-                className="rounded-lg p-1 text-ink-muted hover:bg-surface-subtle"
+                className="inline-flex h-11 w-11 sm:h-auto sm:w-auto items-center justify-center rounded-lg p-1 text-ink-muted hover:bg-surface-subtle"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -674,7 +674,7 @@ export function ExpensesPage() {
                 </select>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label
                     htmlFor={`${formId}-exp-date`}
@@ -770,7 +770,7 @@ export function ExpensesPage() {
                 type="button"
                 onClick={() => setBudgetModalOpen(false)}
                 aria-label="Close budget modal"
-                className="rounded-lg p-1 text-ink-muted hover:bg-surface-subtle"
+                className="inline-flex h-11 w-11 sm:h-auto sm:w-auto items-center justify-center rounded-lg p-1 text-ink-muted hover:bg-surface-subtle"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>

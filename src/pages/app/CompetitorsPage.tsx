@@ -337,14 +337,14 @@ export function CompetitorsPage() {
       title="Competitor Analysis"
       breadcrumb="Workspace / Competitor Analysis"
       action={
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => {
               setShowDiscover((prev) => !prev);
               setShowManualForm(false);
             }}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border-hairline bg-surface-canvas px-3 text-xs font-medium text-ink-primary hover:bg-surface-subtle transition-colors whitespace-nowrap"
+            className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-lg border border-border-hairline bg-surface-canvas px-3 text-xs font-medium text-ink-primary hover:bg-surface-subtle transition-colors whitespace-nowrap"
           >
             <Search className="h-3.5 w-3.5" aria-hidden="true" />
             Discover competitors
@@ -352,7 +352,7 @@ export function CompetitorsPage() {
           <button
             type="button"
             onClick={handleOpenNew}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover transition-colors whitespace-nowrap"
+            className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover transition-colors whitespace-nowrap"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             Add Competitor
@@ -430,13 +430,13 @@ export function CompetitorsPage() {
                   Uses the active research mode (Sonar live citations or DEMO DATA). Makes zero fabricated claims when Not configured.
                 </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto max-w-full">
                 {ideas.length > 0 && (
                   <select
                     aria-label="Pre-fill discovery from idea"
                     value={discoverForm.ideaId}
                     onChange={(e) => handlePrefillDiscoverFromIdea(e.target.value)}
-                    className="h-9 rounded-lg border border-border-hairline bg-surface-subtle px-3 text-xs"
+                    className="h-9 min-w-0 max-w-full flex-1 sm:flex-initial rounded-lg border border-border-hairline bg-surface-subtle px-3 text-xs"
                   >
                     <option value="">Pre-fill from Idea (optional)</option>
                     {ideas.map((idea) => (
@@ -449,7 +449,7 @@ export function CompetitorsPage() {
                 <button
                   type="button"
                   onClick={() => setShowDiscover(false)}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-hairline text-ink-secondary hover:bg-surface-subtle"
+                  className="inline-flex h-11 w-11 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg border border-border-hairline text-ink-secondary hover:bg-surface-subtle"
                   aria-label="Close discovery form"
                 >
                   <X className="h-4 w-4" />

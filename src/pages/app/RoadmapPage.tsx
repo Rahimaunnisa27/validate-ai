@@ -269,7 +269,7 @@ export function RoadmapPage() {
                     key={dur}
                     type="button"
                     onClick={() => setSelectedDuration(dur)}
-                    className={`py-1 text-xs font-medium rounded-md transition-colors ${
+                    className={`min-h-[44px] sm:min-h-0 py-1 text-xs font-medium rounded-md transition-colors ${
                       selectedDuration === dur
                         ? 'bg-surface-canvas font-bold text-brand-primary shadow-2xs'
                         : 'text-ink-secondary hover:text-ink-primary'
@@ -312,7 +312,7 @@ export function RoadmapPage() {
                 key={p.id}
                 type="button"
                 onClick={() => handleSelectPlan(p.id)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium border transition-colors whitespace-nowrap ${
+                className={`inline-flex items-center min-h-[44px] sm:min-h-0 rounded-lg px-3 py-1.5 text-xs font-medium border transition-colors whitespace-nowrap ${
                   selectedPlanId === p.id
                     ? 'border-brand-primary bg-brand-primary/10 text-brand-primary font-bold'
                     : 'border-border-hairline bg-surface-canvas text-ink-secondary hover:bg-surface-subtle'
@@ -344,7 +344,7 @@ export function RoadmapPage() {
             <div className="rounded-xl border border-border-hairline bg-surface-canvas p-6 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-md bg-brand-primary/10 px-2 py-0.5 text-xs font-bold text-brand-primary border border-brand-primary/20">
                       {activePlan.durationDays}-Day Plan
                     </span>
@@ -369,7 +369,7 @@ export function RoadmapPage() {
                     <button
                       type="button"
                       onClick={() => setActiveView('timeline')}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
+                      className={`inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
                         activeView === 'timeline'
                           ? 'bg-surface-canvas font-bold text-ink-primary shadow-2xs'
                           : 'text-ink-secondary hover:text-ink-primary'
@@ -380,7 +380,7 @@ export function RoadmapPage() {
                     <button
                       type="button"
                       onClick={() => setActiveView('kanban')}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
+                      className={`inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
                         activeView === 'kanban'
                           ? 'bg-surface-canvas font-bold text-ink-primary shadow-2xs'
                           : 'text-ink-secondary hover:text-ink-primary'
@@ -394,7 +394,7 @@ export function RoadmapPage() {
                     type="button"
                     onClick={() => handleDeletePlan(activePlan.id)}
                     aria-label="Delete active roadmap"
-                    className="p-2 text-ink-muted hover:text-red-600 rounded-lg border border-border-hairline hover:bg-red-50 dark:hover:bg-red-950/20 transition-colors"
+                    className="inline-flex h-11 w-11 sm:h-auto sm:w-auto items-center justify-center p-2 text-ink-muted hover:text-red-600 rounded-lg border border-border-hairline hover:bg-red-50 dark:hover:bg-red-950/20 transition-colors"
                     title="Delete Roadmap"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -564,7 +564,7 @@ export function RoadmapPage() {
                                   onChange={(e) =>
                                     handleTaskStatusChange(task.id, e.target.value as TaskStatus)
                                   }
-                                  className="text-[11px] rounded border border-border-hairline bg-surface-canvas px-1.5 py-0.5 text-ink-primary"
+                                  className="min-h-[44px] sm:min-h-0 text-[11px] rounded border border-border-hairline bg-surface-canvas px-1.5 py-0.5 text-ink-primary"
                                 >
                                   {TASK_STATUSES.map((s) => (
                                     <option key={s} value={s}>

@@ -168,7 +168,7 @@ export function DashboardPage() {
               </div>
 
               {data.financialOverview ? (
-                <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                   <div className="rounded-lg border border-border-hairline bg-surface-subtle p-3">
                     <p className="text-[11px] font-medium text-ink-muted">Expected Revenue/Mo</p>
                     <p className="mt-1 font-display text-base font-bold text-ink-primary tabular-nums">
@@ -241,7 +241,7 @@ export function DashboardPage() {
                 </Link>
               </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-6">
                 {LEAD_STAGES.map((stage) => (
                   <div
                     key={stage}
@@ -270,7 +270,7 @@ export function DashboardPage() {
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <Link
                     to="/roadmap"
                     className="inline-flex items-center gap-1.5 rounded-lg border border-border-hairline px-3 py-1.5 text-xs font-medium text-ink-primary hover:bg-surface-subtle transition-colors"

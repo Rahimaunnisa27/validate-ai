@@ -209,7 +209,7 @@ export function ResearchPage() {
         <button
           type="button"
           onClick={() => setShowForm((prev) => !prev)}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover transition-colors whitespace-nowrap"
+          className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover transition-colors whitespace-nowrap"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
           {showForm ? 'Hide Form' : 'New Research Run'}
@@ -292,7 +292,7 @@ export function ResearchPage() {
               </div>
 
               {ideas.length > 0 && (
-                <div className="min-w-[220px]">
+                <div className="w-full sm:w-auto sm:min-w-[220px]">
                   <select
                     aria-label="Use saved idea as context"
                     value={form.ideaId}
@@ -526,7 +526,7 @@ export function ResearchPage() {
                   <>
                     {/* Summary */}
                     <div className="rounded-xl border border-border-hairline bg-surface-subtle p-4 space-y-2">
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <h4 className="text-xs font-semibold uppercase tracking-wide text-ink-secondary">
                           Executive Summary
                         </h4>
@@ -563,7 +563,7 @@ export function ResearchPage() {
                             key={label}
                             className="rounded-lg border border-border-hairline bg-surface-subtle p-3.5 space-y-1.5"
                           >
-                            <div className="flex items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
                               <span className="text-xs font-bold text-ink-primary">{label}</span>
                               <span
                                 className={`rounded-md border px-1.5 py-0.5 text-[10px] font-medium ${evidenceTagClass(

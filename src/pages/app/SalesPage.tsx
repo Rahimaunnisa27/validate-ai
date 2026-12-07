@@ -221,7 +221,7 @@ export function SalesPage() {
         <button
           type="button"
           onClick={() => setShowForm((prev) => !prev)}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover transition-colors whitespace-nowrap"
+          className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover transition-colors whitespace-nowrap"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
           {showForm ? 'Hide Generator' : 'New Playbook'}
@@ -452,7 +452,7 @@ export function SalesPage() {
                     />
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-md border border-brand-primary/35 bg-brand-primary/10 px-2 py-0.5 text-[11px] font-semibold text-brand-primary">
                       {selectedRecord.evidenceLabel}
                     </span>
@@ -486,7 +486,7 @@ export function SalesPage() {
                   ] as const
                 ).map(([fieldKey, label]) => (
                   <div key={fieldKey} className="space-y-1.5">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <label className="text-xs font-semibold uppercase tracking-wide text-ink-secondary">
                         {label}
                       </label>
@@ -524,7 +524,7 @@ export function SalesPage() {
                         key={idx}
                         className="rounded-xl border border-border-hairline bg-surface-subtle p-4 space-y-2.5"
                       >
-                        <div className="flex items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="text-xs font-bold text-ink-primary">
                             {draft.channel}
                           </span>
@@ -579,7 +579,7 @@ export function SalesPage() {
                         key={idx}
                         className="rounded-xl border border-border-hairline bg-surface-subtle p-4 space-y-2.5"
                       >
-                        <div className="flex items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="text-xs font-bold text-ink-primary">
                             {draft.step} · <span className="font-normal text-ink-muted">{draft.timing}</span>
                           </span>

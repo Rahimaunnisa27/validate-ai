@@ -47,7 +47,7 @@ function StatusContent() {
           type="button"
           onClick={loadStatus}
           disabled={loading}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border-hairline bg-surface-canvas px-3.5 text-xs font-medium text-ink-primary hover:bg-surface-subtle self-start"
+          className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-lg border border-border-hairline bg-surface-canvas px-3.5 text-xs font-medium text-ink-primary hover:bg-surface-subtle self-start"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
           Refresh Status
@@ -106,12 +106,12 @@ function StatusContent() {
                   key={item.key}
                   className="rounded-xl border border-border-hairline bg-surface-canvas p-5 space-y-3"
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0">
                       <p className="text-xs font-medium text-ink-muted">{item.phase}</p>
                       <h3 className="mt-0.5 text-sm font-semibold text-ink-primary">{item.name}</h3>
                     </div>
-                    <div className={`inline-flex items-center gap-1.5 text-xs font-semibold ${statusColor}`}>
+                    <div className={`inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold ${statusColor}`}>
                       <Icon className="h-4 w-4" aria-hidden="true" />
                       <span>{item.statusLabel}</span>
                     </div>

@@ -323,7 +323,7 @@ export function FinancePage() {
         <button
           type="button"
           onClick={() => void handleStartNewPlan()}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover transition-colors whitespace-nowrap"
+          className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover transition-colors whitespace-nowrap"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
           New Plan
@@ -697,12 +697,12 @@ export function FinancePage() {
                     {SCENARIO_KEYS.map((key) => (
                       <div
                         key={key}
-                        className="grid grid-cols-12 items-center gap-2 rounded-lg border border-border-hairline bg-surface-subtle px-3 py-2"
+                        className="grid grid-cols-1 sm:grid-cols-12 sm:items-center gap-2 rounded-lg border border-border-hairline bg-surface-subtle px-3 py-2"
                       >
-                        <span className="col-span-4 text-xs font-semibold text-ink-primary">
+                        <span className="sm:col-span-4 text-xs font-semibold text-ink-primary">
                           {SCENARIO_LABELS[key]}
                         </span>
-                        <label className="col-span-4 text-[11px] text-ink-muted">
+                        <label className="sm:col-span-4 text-[11px] text-ink-muted">
                           Units ×
                           <input
                             type="number"
@@ -717,7 +717,7 @@ export function FinancePage() {
                             className="mt-0.5 w-full h-8 rounded border border-border-hairline bg-surface-canvas px-2 text-xs text-ink-primary tabular-nums"
                           />
                         </label>
-                        <label className="col-span-4 text-[11px] text-ink-muted">
+                        <label className="sm:col-span-4 text-[11px] text-ink-muted">
                           Costs ×
                           <input
                             type="number"
@@ -776,7 +776,7 @@ export function FinancePage() {
                         <div
                           role="tablist"
                           aria-label="Financial scenarios"
-                          className="inline-flex rounded-lg border border-border-hairline bg-surface-subtle p-1"
+                          className="inline-flex flex-wrap max-w-full gap-1 rounded-lg border border-border-hairline bg-surface-subtle p-1"
                         >
                           {SCENARIO_KEYS.map((key) => (
                             <button
@@ -785,7 +785,7 @@ export function FinancePage() {
                               role="tab"
                               aria-selected={activeScenario === key}
                               onClick={() => setActiveScenario(key)}
-                              className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                              className={`inline-flex items-center min-h-[44px] sm:min-h-0 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                                 activeScenario === key
                                   ? 'bg-surface-canvas text-brand-primary shadow-sm border border-border-hairline'
                                   : 'text-ink-secondary hover:text-ink-primary'
@@ -812,7 +812,7 @@ export function FinancePage() {
                       )}
 
                       {/* Core Metric Cards */}
-                      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                         <div className="rounded-lg border border-border-hairline bg-surface-subtle p-3.5">
                           <p className="text-[11px] font-medium text-ink-muted">Monthly Revenue</p>
                           <p className="mt-1 font-display text-lg font-bold text-ink-primary tabular-nums">
