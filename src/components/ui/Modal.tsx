@@ -129,7 +129,7 @@ export function Modal({
         <div
           ref={panelRef}
           tabIndex={-1}
-          className={`fixed inset-y-0 left-0 w-[260px] max-w-[85vw] shadow-xl focus:outline-none ${panelClassName}`}
+          className={`fixed inset-y-0 left-0 w-[260px] max-w-[85vw] overflow-y-auto shadow-xl focus:outline-none ${panelClassName}`}
         >
           {children}
         </div>
@@ -153,7 +153,7 @@ export function Modal({
       <div
         ref={panelRef}
         tabIndex={-1}
-        className={`w-full rounded-xl border border-border-hairline bg-surface-canvas shadow-xl focus:outline-none ${panelClassName}`}
+        className={`w-full max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-xl border border-border-hairline bg-surface-canvas shadow-xl focus:outline-none ${panelClassName}`}
       >
         {children}
       </div>

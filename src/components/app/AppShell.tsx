@@ -105,7 +105,7 @@ export function AppShell({
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-surface-canvas border-r border-border-hairline">
+    <div className="flex h-full flex-col justify-between overflow-y-auto bg-surface-canvas border-r border-border-hairline">
       <div className="p-5">
         <div className="flex items-center justify-between">
           <Link
@@ -118,7 +118,7 @@ export function AppShell({
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Close sidebar"
-            className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink-secondary hover:bg-surface-subtle"
+            className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg text-ink-secondary hover:bg-surface-subtle"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -186,13 +186,13 @@ export function AppShell({
       </Modal>
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 h-16 bg-surface-canvas/95 backdrop-blur border-b border-border-hairline px-4 sm:px-8 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="sticky top-0 z-30 min-h-16 py-2.5 sm:py-0 sm:h-16 bg-surface-canvas/95 backdrop-blur border-b border-border-hairline px-4 sm:px-8 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-4 gap-y-2">
+          <div className="flex items-center gap-3 min-w-[170px] flex-1 sm:min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation sidebar"
-              className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border-hairline text-ink-primary hover:bg-surface-subtle shrink-0"
+              className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border-hairline text-ink-primary hover:bg-surface-subtle shrink-0"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -204,11 +204,11 @@ export function AppShell({
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 max-w-full sm:shrink-0">
             {action || (
               <Link
                 to="/ideas/new"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover transition-colors whitespace-nowrap"
+                className="inline-flex h-11 sm:h-9 items-center gap-1.5 rounded-lg bg-brand-primary px-3.5 text-xs font-medium text-white hover:bg-brand-primary-hover transition-colors whitespace-nowrap"
               >
                 <FilePlus2 className="h-3.5 w-3.5" aria-hidden="true" />
                 New Idea

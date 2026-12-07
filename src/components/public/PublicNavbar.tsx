@@ -201,7 +201,7 @@ export function PublicNavbar() {
           />
           <div
             ref={drawerRef}
-            className="fixed inset-y-0 right-0 w-72 max-w-[85vw] bg-surface-canvas border-l border-border-hairline p-6 shadow-xl flex flex-col justify-between"
+            className="fixed inset-y-0 right-0 w-72 max-w-[85vw] overflow-y-auto bg-surface-canvas border-l border-border-hairline p-6 shadow-xl flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between pb-6 border-b border-border-hairline">
