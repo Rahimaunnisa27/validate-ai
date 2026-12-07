@@ -33,7 +33,7 @@ import { toast } from 'sonner';
 const PRIORITY_COLORS: Record<TaskPriority, { bg: string; text: string; border: string }> = {
   low: { bg: 'bg-surface-subtle', text: 'text-ink-secondary', border: 'border-border-hairline' },
   medium: { bg: 'bg-brand-primary/10', text: 'text-brand-primary', border: 'border-brand-primary/20' },
-  high: { bg: 'bg-amber-500/10', text: 'text-amber-600 dark:text-amber-400', border: 'border-amber-500/20' },
+  high: { bg: 'bg-amber-500/10', text: 'text-amber-700 dark:text-amber-300', border: 'border-amber-500/20' },
   urgent: { bg: 'bg-red-500/10', text: 'text-red-600 dark:text-red-400', border: 'border-red-500/20' },
 };
 
@@ -286,7 +286,7 @@ export function TasksPage() {
                 placeholder="Search tasks, outcomes, notes..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-lg border border-border-hairline bg-surface-canvas py-2 pl-9 pr-4 text-sm text-ink-primary placeholder:text-ink-muted focus:border-brand-primary focus:outline-none"
+                className="w-full rounded-lg border border-border-hairline bg-surface-canvas py-2 pl-9 pr-4 text-sm text-ink-primary placeholder:text-ink-muted focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -295,7 +295,7 @@ export function TasksPage() {
                 value={filterPriority}
                 onChange={(e) => setFilterPriority(e.target.value)}
                 aria-label="Filter by priority"
-                className="rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                className="rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
               >
                 <option value="all">All Priorities</option>
                 {TASK_PRIORITIES.map((p) => (
@@ -308,7 +308,7 @@ export function TasksPage() {
                 value={filterStatus}
                 onChange={(e) => setFilterStatus(e.target.value)}
                 aria-label="Filter by status"
-                className="rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                className="rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
               >
                 <option value="all">All Statuses</option>
                 {TASK_STATUSES.map((s) => (
@@ -356,7 +356,7 @@ export function TasksPage() {
                             <AlertCircle className="h-3 w-3" /> Overdue
                           </span>
                         ) : dueSoon ? (
-                          <span className="text-[11px] font-medium text-amber-600 dark:text-amber-400">
+                          <span className="text-[11px] font-medium text-amber-700 dark:text-amber-300">
                             Due soon
                           </span>
                         ) : null}
@@ -590,7 +590,7 @@ export function TasksPage() {
                                 }}
                                 className={`inline-flex items-center gap-1 text-[11px] font-medium transition-colors ${
                                   task.status === 'completed'
-                                    ? 'text-emerald-600 dark:text-emerald-400'
+                                    ? 'text-emerald-700 dark:text-emerald-300'
                                     : 'text-ink-muted hover:text-brand-primary'
                                 }`}
                                 title={task.status === 'completed' ? 'Mark Incomplete' : 'Complete Task'}
@@ -641,7 +641,7 @@ export function TasksPage() {
                   placeholder="e.g. Conduct 15 customer discovery interviews"
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
                 />
               </div>
 
@@ -652,7 +652,7 @@ export function TasksPage() {
                   placeholder="Step-by-step guidance, context, or instructions..."
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
                 />
               </div>
 
@@ -662,7 +662,7 @@ export function TasksPage() {
                   <select
                     value={formData.priority}
                     onChange={(e) => setFormData({ ...formData, priority: e.target.value as TaskPriority })}
-                    className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
                   >
                     {TASK_PRIORITIES.map((p) => (
                       <option key={p} value={p}>
@@ -677,7 +677,7 @@ export function TasksPage() {
                   <select
                     value={formData.status}
                     onChange={(e) => setFormData({ ...formData, status: e.target.value as TaskStatus })}
-                    className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
                   >
                     {TASK_STATUSES.map((s) => (
                       <option key={s} value={s}>
@@ -692,7 +692,7 @@ export function TasksPage() {
                   <select
                     value={formData.ideaId || ''}
                     onChange={(e) => setFormData({ ...formData, ideaId: e.target.value || null })}
-                    className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
                   >
                     <option value="">None</option>
                     {ideas.map((i) => (
@@ -711,7 +711,7 @@ export function TasksPage() {
                     type="date"
                     value={formData.startDate || ''}
                     onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -720,7 +720,7 @@ export function TasksPage() {
                     type="date"
                     value={formData.dueDate || ''}
                     onChange={(e) => setFormData({ ...formData, dueDate: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
                   />
                 </div>
               </div>
@@ -732,7 +732,7 @@ export function TasksPage() {
                   placeholder="e.g. 15 completed interviews and top 3 validated pain points"
                   value={formData.expectedOutcome}
                   onChange={(e) => setFormData({ ...formData, expectedOutcome: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
                 />
               </div>
 
@@ -743,7 +743,7 @@ export function TasksPage() {
                   placeholder="Helpful links, blockers, or tools..."
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
                 />
               </div>
 

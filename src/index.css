@@ -11,9 +11,9 @@
   --color-border-hairline: #E2E8F0;
   --color-ink-primary: #0F172A;
   --color-ink-secondary: #475569;
-  --color-ink-muted: #64748B;
-  --color-semantic-success: #16A34A;
-  --color-semantic-warning: #D97706;
+  --color-ink-muted: #526071;
+  --color-semantic-success: #15803D;
+  --color-semantic-warning: #B45309;
   --color-semantic-danger: #DC2626;
 
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
@@ -33,6 +33,11 @@
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+
+  :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
   }
 }
 

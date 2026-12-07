@@ -221,7 +221,7 @@ export function RoadmapPage() {
               <select
                 value={selectedIdeaId}
                 onChange={(e) => setSelectedIdeaId(e.target.value)}
-                className="w-full rounded-lg border border-border-hairline bg-surface-subtle px-3 py-2 text-xs text-ink-primary focus:border-brand-primary focus:outline-none"
+                className="w-full rounded-lg border border-border-hairline bg-surface-subtle px-3 py-2 text-xs text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
               >
                 <option value="">Choose idea...</option>
                 {ideas.map((i) => (
@@ -239,7 +239,7 @@ export function RoadmapPage() {
               <select
                 value={selectedReportId}
                 onChange={(e) => setSelectedReportId(e.target.value)}
-                className="w-full rounded-lg border border-border-hairline bg-surface-subtle px-3 py-2 text-xs text-ink-primary focus:border-brand-primary focus:outline-none"
+                className="w-full rounded-lg border border-border-hairline bg-surface-subtle px-3 py-2 text-xs text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
               >
                 <option value="">Choose report...</option>
                 {reports.map((r) => (
@@ -467,9 +467,9 @@ export function RoadmapPage() {
                                   <span
                                     className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
                                       task.status === 'completed'
-                                        ? 'bg-emerald-50 text-emerald-600 border border-emerald-200'
+                                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                         : task.status === 'in_progress'
-                                          ? 'bg-amber-50 text-amber-600 border border-amber-200'
+                                          ? 'bg-amber-50 text-amber-700 border border-amber-200'
                                           : 'bg-surface-canvas text-ink-muted border border-border-hairline'
                                     }`}
                                   >

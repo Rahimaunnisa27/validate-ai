@@ -214,7 +214,7 @@ export function IdeaDetailPage() {
                     value={selectedPlanSlug}
                     onChange={(e) => setSelectedPlanSlug(e.target.value)}
                     disabled={generating}
-                    className="h-10 rounded-lg border border-border-hairline bg-surface-canvas px-3 text-xs font-medium text-ink-primary focus:border-brand-primary focus:outline-none"
+                    className="h-10 rounded-lg border border-border-hairline bg-surface-canvas px-3 text-xs font-medium text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
                   >
                     {plans.map((p) => (
                       <option key={p.id} value={p.slug}>

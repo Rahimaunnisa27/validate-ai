@@ -279,7 +279,7 @@ export function ExpensesPage() {
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(e.target.value)}
                 aria-label="Select month"
-                className="rounded-lg border border-border-hairline bg-surface-canvas px-3 py-1.5 text-xs font-semibold text-ink-primary focus:border-brand-primary focus:outline-none"
+                className="rounded-lg border border-border-hairline bg-surface-canvas px-3 py-1.5 text-xs font-semibold text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -288,7 +288,7 @@ export function ExpensesPage() {
                 value={filterCategory}
                 onChange={(e) => setFilterCategory(e.target.value)}
                 aria-label="Filter by category"
-                className="rounded-lg border border-border-hairline bg-surface-canvas px-3 py-1.5 text-xs text-ink-primary focus:border-brand-primary focus:outline-none"
+                className="rounded-lg border border-border-hairline bg-surface-canvas px-3 py-1.5 text-xs text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
               >
                 <option value="all">All Categories</option>
                 {EXPENSE_CATEGORIES.map((c) => (
@@ -341,7 +341,7 @@ export function ExpensesPage() {
                 <p className="text-xs font-medium text-ink-muted">Net Variance</p>
                 <p
                   className={`mt-2 font-display text-2xl font-bold tabular-nums ${
-                    totalVariance >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'
+                    totalVariance >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-red-700 dark:text-red-400'
                   }`}
                 >
                   {formatInr(Math.abs(totalVariance))}
@@ -606,7 +606,7 @@ export function ExpensesPage() {
                   onChange={(e) =>
                     setExpenseForm({ ...expenseForm, amount: parseFloat(e.target.value) || 0 })
                   }
-                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
                 />
               </div>
 
@@ -617,7 +617,7 @@ export function ExpensesPage() {
                   onChange={(e) =>
                     setExpenseForm({ ...expenseForm, category: e.target.value as ExpenseCategory })
                   }
-                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
                 >
                   {EXPENSE_CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -635,7 +635,7 @@ export function ExpensesPage() {
                     required
                     value={expenseForm.date}
                     onChange={(e) => setExpenseForm({ ...expenseForm, date: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -650,7 +650,7 @@ export function ExpensesPage() {
                         paymentMethod: e.target.value as PaymentMethod,
                       })
                     }
-                    className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
                   >
                     {PAYMENT_METHODS.map((m) => (
                       <option key={m} value={m}>
@@ -668,7 +668,7 @@ export function ExpensesPage() {
                   placeholder="e.g. AWS monthly cloud hosting or Google Workspace"
                   value={expenseForm.description}
                   onChange={(e) => setExpenseForm({ ...expenseForm, description: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
                 />
               </div>
 
@@ -720,7 +720,7 @@ export function ExpensesPage() {
                   onChange={(e) =>
                     setBudgetForm({ ...budgetForm, category: e.target.value as ExpenseCategory })
                   }
-                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
                 >
                   {EXPENSE_CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -737,7 +737,7 @@ export function ExpensesPage() {
                   required
                   value={budgetForm.month}
                   onChange={(e) => setBudgetForm({ ...budgetForm, month: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
                 />
               </div>
 
@@ -754,7 +754,7 @@ export function ExpensesPage() {
                   onChange={(e) =>
                     setBudgetForm({ ...budgetForm, amount: parseFloat(e.target.value) || 0 })
                   }
-                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-border-hairline bg-surface-canvas px-3 py-2 text-sm text-ink-primary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 focus:outline-none"
                 />
               </div>
 
