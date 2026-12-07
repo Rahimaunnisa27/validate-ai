@@ -29,11 +29,6 @@ export function PublicFooter() {
                 </Link>
               </li>
               <li>
-                <Link to="/pricing" className="hover:text-ink-primary transition-colors">
-                  Pricing
-                </Link>
-              </li>
-              <li>
                 <Link to="/integrations" className="hover:text-ink-primary transition-colors">
                   Integration Status
                 </Link>
@@ -78,11 +73,6 @@ export function PublicFooter() {
               <li>
                 <Link to="/privacy" className="hover:text-ink-primary transition-colors">
                   Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link to="/refund-policy" className="hover:text-ink-primary transition-colors">
-                  Refund Policy
                 </Link>
               </li>
             </ul>

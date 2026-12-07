@@ -10,7 +10,7 @@ router.get(
     const db = getDb();
     const rows = db
       .prepare(
-        `SELECT id, slug, name, price_inr, currency, description, features_json, is_recommended, sort_order
+        `SELECT id, slug, name, description, features_json, is_recommended, sort_order
          FROM report_plans
          WHERE is_active = 1
          ORDER BY sort_order ASC`,
@@ -19,8 +19,6 @@ router.get(
       id: string;
       slug: string;
       name: string;
-      price_inr: number;
-      currency: string;
       description: string;
       features_json: string;
       is_recommended: number;
@@ -32,8 +30,6 @@ router.get(
         id: row.id,
         slug: row.slug,
         name: row.name,
-        priceInr: row.price_inr,
-        currency: row.currency,
         description: row.description,
         features: JSON.parse(row.features_json) as string[],
         isRecommended: row.is_recommended === 1,

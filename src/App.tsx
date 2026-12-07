@@ -32,9 +32,7 @@ import {
   AboutPage,
   FeaturesPage,
   HowItWorksPage,
-  PricingPage,
   PrivacyPage,
-  RefundPolicyPage,
   TermsPage,
 } from './pages/public/InfoPages.tsx';
 import { LandingPage } from './pages/public/LandingPage.tsx';
@@ -50,11 +48,9 @@ export default function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/features" element={<FeaturesPage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
-          <Route path="/pricing" element={<PricingPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
-          <Route path="/refund-policy" element={<RefundPolicyPage />} />
           <Route path="/integrations" element={<IntegrationStatusPage />} />
 
           {/* Auth Routes */}

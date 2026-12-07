@@ -44,7 +44,6 @@ export function IdeaDetailPage() {
   const [selectedPlanSlug, setSelectedPlanSlug] = useState('full');
   const [ideaReports, setIdeaReports] = useState<ValidationReport[]>([]);
   const [llmIntegration, setLlmIntegration] = useState<IntegrationStatusItem | null>(null);
-  const [allowUnpaidReports, setAllowUnpaidReports] = useState(true);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [generating, setGenerating] = useState(false);
@@ -71,7 +70,6 @@ export function IdeaDetailPage() {
         const rec = plansRes.plans.find((p) => p.isRecommended) || plansRes.plans[0];
         if (rec) setSelectedPlanSlug(rec.slug);
         setLlmIntegration(sysRes.integrations.find((i) => i.key === 'llm') || null);
-        setAllowUnpaidReports(sysRes.flags.allowUnpaidReports);
         setIdeaReports(reportsRes.items);
       })
       .catch((err) =>
@@ -220,7 +218,7 @@ export function IdeaDetailPage() {
                   >
                     {plans.map((p) => (
                       <option key={p.id} value={p.slug}>
-                        {p.name} ({allowUnpaidReports ? 'Free · Phase 2' : `₹${p.priceInr}`})
+                        {p.name}
                       </option>
                     ))}
                   </select>

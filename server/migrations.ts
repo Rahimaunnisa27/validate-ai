@@ -419,6 +419,14 @@ const MIGRATIONS: Migration[] = [
       CREATE INDEX IF NOT EXISTS idx_expense_budgets_user_month ON expense_budgets(user_id, month);
     `,
   },
+  {
+    id: '007_remove_payments',
+    sql: `
+      DROP TABLE IF EXISTS payment_webhook_events;
+      DROP TABLE IF EXISTS payments;
+      UPDATE report_plans SET price_inr = 0 WHERE price_inr != 0;
+    `,
+  },
 ];
 
 function seedReportPlans(db: Database.Database): void {
@@ -437,7 +445,7 @@ function seedReportPlans(db: Database.Database): void {
     {
       slug: 'basic',
       name: 'Basic Validation',
-      price_inr: 49,
+      price_inr: 0,
       description: 'Quick sanity check on problem clarity, customer definition, and core risks.',
       features: [
         'Executive summary & idea breakdown',
@@ -451,7 +459,7 @@ function seedReportPlans(db: Database.Database): void {
     {
       slug: 'full',
       name: 'Full Validation',
-      price_inr: 149,
+      price_inr: 0,
       description: 'Complete 18-section validation report with cited market research and PDF export.',
       features: [
         'All 18 report sections (A to R)',
@@ -465,7 +473,7 @@ function seedReportPlans(db: Database.Database): void {
     {
       slug: 'advanced',
       name: 'Advanced Deep-Dive',
-      price_inr: 299,
+      price_inr: 0,
       description: 'Extended competitor & market intelligence with deeper go-to-market analysis.',
       features: [
         'Everything in Full Validation',

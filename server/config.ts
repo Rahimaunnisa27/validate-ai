@@ -40,15 +40,11 @@ export const config = {
   geminiApiKey: process.env.GEMINI_API_KEY || process.env.LLM_API_KEY || '',
   sonarApiKey: process.env.SONAR_API_KEY || '',
   embeddingModel: process.env.EMBEDDING_MODEL || 'gemini-embedding-001',
-  razorpayKeyId: process.env.RAZORPAY_KEY_ID || '',
-  razorpayKeySecret: process.env.RAZORPAY_KEY_SECRET || '',
-  razorpayWebhookSecret: process.env.RAZORPAY_WEBHOOK_SECRET || '',
   smtpHost: process.env.SMTP_HOST || '',
   smtpPort: Number(process.env.SMTP_PORT) || 587,
   smtpUser: process.env.SMTP_USER || '',
   smtpPass: process.env.SMTP_PASS || '',
   smtpFrom: process.env.SMTP_FROM || 'noreply@venturepilot.local',
-  allowUnpaidReports: process.env.ALLOW_UNPAID_REPORTS !== 'false',
   demoMode: process.env.DEMO_MODE === 'true',
 };
 
@@ -74,14 +70,12 @@ export function getIntegrationStatuses(
   },
 ): {
   integrations: IntegrationStatusItem[];
-  flags: { allowUnpaidReports: boolean; demoMode: boolean; nodeEnv: string };
+  flags: { demoMode: boolean; nodeEnv: string };
 } {
   const hasRealSecret =
     Boolean(process.env.SECRET_KEY) && !String(process.env.SECRET_KEY).startsWith('CHANGE_ME');
   const hasLlm = Boolean(config.geminiApiKey && !config.geminiApiKey.startsWith('MY_'));
   const hasSonar = Boolean(config.sonarApiKey);
-  const hasRazorpay = Boolean(config.razorpayKeyId && config.razorpayKeySecret);
-  const hasWebhook = Boolean(config.razorpayWebhookSecret);
   const hasEmail = Boolean(config.smtpHost && config.smtpUser && config.smtpPass);
   const activeLlmModel = geminiInfo?.resolvedLlmModel || config.llmModel;
   const activeEmbModel = geminiInfo?.resolvedEmbeddingModel || config.embeddingModel;
@@ -181,36 +175,6 @@ export function getIntegrationStatuses(
         setupSteps: ['Add GEMINI_API_KEY in Settings > Secrets to use free-tier Gemini embeddings.'],
       },
       {
-        key: 'razorpay',
-        name: 'Razorpay Checkout (INR)',
-        configured: hasRazorpay,
-        reachable: hasRazorpay,
-        phase: 'Phase 6',
-        statusLabel: hasRazorpay ? 'Configured' : 'Not configured',
-        message: hasRazorpay
-          ? 'Razorpay key ID and secret are configured.'
-          : 'RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET are missing. Paid report checkout activates in Phase 6.',
-        setupSteps: [
-          'Create a Razorpay account and switch to Test Mode.',
-          'Set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in environment Secrets.',
-        ],
-      },
-      {
-        key: 'razorpay_webhook',
-        name: 'Razorpay Webhook Secret',
-        configured: hasWebhook,
-        reachable: hasWebhook,
-        phase: 'Phase 6',
-        statusLabel: hasWebhook ? 'Configured' : 'Not configured',
-        message: hasWebhook
-          ? 'Webhook HMAC verification secret is configured.'
-          : 'RAZORPAY_WEBHOOK_SECRET is missing. Required in Phase 6 for payment capture confirmation.',
-        setupSteps: [
-          'Configure a webhook endpoint in Razorpay Dashboard pointing to /api/v1/payments/webhook.',
-          'Enable payment.captured, payment.failed, and refund.processed events and set RAZORPAY_WEBHOOK_SECRET.',
-        ],
-      },
-      {
         key: 'email',
         name: 'Email / SMTP Delivery',
         configured: hasEmail,
@@ -226,7 +190,6 @@ export function getIntegrationStatuses(
       },
     ],
     flags: {
-      allowUnpaidReports: config.allowUnpaidReports,
       demoMode: config.demoMode,
       nodeEnv: config.nodeEnv,
     },

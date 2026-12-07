@@ -67,23 +67,11 @@ function StatusContent() {
 
       {!loading && !error && status && (
         <>
-          <div className="rounded-xl border border-border-hairline bg-surface-canvas p-4 grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs text-ink-secondary">
+          <div className="rounded-xl border border-border-hairline bg-surface-canvas p-4 grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs text-ink-secondary">
             <div>
               <span className="text-ink-muted block">Runtime Environment</span>
               <strong className="mt-0.5 inline-block font-mono text-sm text-ink-primary">
                 {status.flags.nodeEnv}
-              </strong>
-            </div>
-            <div>
-              <span className="text-ink-muted block">ALLOW_UNPAID_REPORTS</span>
-              <strong
-                className={`mt-0.5 inline-block font-mono text-sm ${
-                  status.flags.allowUnpaidReports
-                    ? 'text-semantic-warning'
-                    : 'text-ink-primary'
-                }`}
-              >
-                {String(status.flags.allowUnpaidReports)}
               </strong>
             </div>
             <div>

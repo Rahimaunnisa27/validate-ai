@@ -6,7 +6,6 @@ import { useAuth } from '../../context/AuthContext.tsx';
 const NAV_ITEMS = [
   { label: 'Features', href: '/features', sectionId: 'features' },
   { label: 'How It Works', href: '/how-it-works', sectionId: 'how-it-works' },
-  { label: 'Pricing', href: '/pricing', sectionId: 'pricing' },
   { label: 'About', href: '/about', sectionId: '' },
   { label: 'Contact', href: '/contact', sectionId: '' },
 ];
@@ -39,7 +38,7 @@ export function PublicNavbar() {
       lastScrollY.current = currentY;
 
       if (isHome) {
-        const ids = ['features', 'how-it-works', 'sample-report', 'pricing'];
+        const ids = ['features', 'how-it-works', 'sample-report'];
         let found = '';
         for (const id of ids) {
           const el = document.getElementById(id);

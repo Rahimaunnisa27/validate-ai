@@ -12,13 +12,12 @@ import {
   Target,
 } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { PublicFooter } from '../../components/public/PublicFooter.tsx';
 import { PublicNavbar } from '../../components/public/PublicNavbar.tsx';
 import { HeroDashboardPreview } from '../../components/public/HeroDashboardPreview.tsx';
 import { useAuth } from '../../context/AuthContext.tsx';
-import { api, type ReportPlan } from '../../lib/api.ts';
 import {
   MOTION_DURATIONS,
   MOTION_EASE,
@@ -132,9 +131,9 @@ const FAQS = [
       'No. Validation scores measure how clearly defined, internally consistent, and evidence-backed your idea is—not whether customers will buy. Real customer interviews and pilot sales remain essential.',
   },
   {
-    question: 'What is free vs paid on VenturePilot AI?',
+    question: 'Is VenturePilot AI free to use?',
     answer:
-      'Creating an account, managing startups, submitting and saving idea drafts, and accessing the workspace dashboard are free. You pay only per AI validation report tier (Basic, Full, or Advanced) in INR.',
+      'Yes. Account registration, managing startups, saving idea drafts, generating AI validation reports (using your Gemini API key), and using all workspace execution tools are completely free with zero subscriptions or paywalls.',
   },
   {
     question: 'How does VenturePilot AI avoid fabricated market statistics?',
@@ -144,19 +143,16 @@ const FAQS = [
   {
     question: 'Do I need API keys to use the workspace right now?',
     answer:
-      'No. Account registration, startup management, the 5-step idea builder with draft autosave, and Integration Status work immediately with zero external AI or payment keys.',
+      'No. Account registration, startup management, the 5-step idea builder with draft autosave, deterministic financial planning, CRM leads, tasks, expenses, and Integration Status work immediately with zero external API keys.',
   },
 ];
 
 export function LandingPage() {
   const { user } = useAuth();
-  const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
 
   const [activeTab, setActiveTab] = useState<SampleTab>('Summary');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [plans, setPlans] = useState<ReportPlan[]>([]);
-  const [plansLoading, setPlansLoading] = useState(true);
 
   const howItWorksRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -164,24 +160,6 @@ export function LandingPage() {
     offset: ['start 80%', 'end 55%'],
   });
   const lineScaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
-
-  useEffect(() => {
-    let mounted = true;
-    api.plans
-      .list()
-      .then((res) => {
-        if (mounted) setPlans(res.plans);
-      })
-      .catch(() => {
-        if (mounted) setPlans([]);
-      })
-      .finally(() => {
-        if (mounted) setPlansLoading(false);
-      });
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   const primaryHref = user ? '/ideas/new' : '/register';
 
@@ -693,94 +671,7 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 7. Pricing (read from DB config) */}
-        <section id="pricing" className="border-t border-border-hairline py-20">
-          <div className="mx-auto max-w-[1200px] px-6">
-            <motion.div {...getRevealProps(reducedMotion)} className="text-center max-w-2xl mx-auto">
-              <p className="text-sm font-medium text-brand-primary">Transparent INR pricing</p>
-              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
-                Free workspace. Pay per validation report.
-              </h2>
-              <p className="mt-3 text-sm text-ink-secondary sm:text-base">
-                No recurring SaaS lock-in. Manage your startups and ideas for free, and choose a
-                report tier only when you want AI validation.
-              </p>
-            </motion.div>
-
-            <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
-              {plansLoading ? (
-                Array.from({ length: 3 }).map((_, idx) => (
-                  <div
-                    key={idx}
-                    className="h-80 rounded-xl border border-border-hairline bg-surface-subtle animate-pulse"
-                  />
-                ))
-              ) : plans.length > 0 ? (
-                plans.map((plan, idx) => (
-                  <motion.div
-                    key={plan.id}
-                    {...getRevealProps(reducedMotion, idx * MOTION_STAGGER.cards)}
-                    className={`rounded-xl border p-6 sm:p-8 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 ${
-                      plan.isRecommended
-                        ? 'border-brand-primary bg-surface-canvas shadow-md'
-                        : 'border-border-hairline bg-surface-canvas hover:shadow-sm'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-lg font-semibold text-ink-primary">{plan.name}</h3>
-                        {plan.isRecommended && (
-                          <span className="text-xs font-semibold text-brand-primary">
-                            Recommended
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="mt-4 flex items-baseline gap-1">
-                        <span className="font-display text-3xl font-bold text-ink-primary tabular-nums">
-                          ₹{plan.priceInr}
-                        </span>
-                        <span className="text-sm text-ink-muted">/ report</span>
-                      </div>
-
-                      <p className="mt-3 text-sm text-ink-secondary">{plan.description}</p>
-
-                      <ul className="mt-6 space-y-3 border-t border-border-hairline pt-6 text-sm text-ink-secondary">
-                        {plan.features.map((feature) => (
-                          <li key={feature} className="flex items-start gap-2.5">
-                            <Check
-                              className="h-4 w-4 text-brand-primary shrink-0 mt-0.5"
-                              aria-hidden="true"
-                            />
-                            <span>{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => navigate(user ? '/ideas/new' : '/register')}
-                      className={`mt-8 w-full h-11 rounded-lg px-4 text-sm font-medium transition-colors active:scale-[0.98] ${
-                        plan.isRecommended
-                          ? 'bg-brand-primary text-white hover:bg-brand-primary-hover'
-                          : 'border border-border-hairline bg-surface-canvas text-ink-primary hover:bg-surface-subtle'
-                      }`}
-                    >
-                      {user ? 'Start Idea Draft' : `Choose ${plan.name}`}
-                    </button>
-                  </motion.div>
-                ))
-              ) : (
-                <div className="lg:col-span-3 text-center text-sm text-ink-secondary">
-                  Pricing tiers could not be loaded. Please check the backend API connection.
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-
-        {/* 8. FAQ */}
+        {/* 7. FAQ */}
         <section className="border-t border-border-hairline bg-surface-subtle py-20">
           <div className="mx-auto max-w-[820px] px-6">
             <motion.div {...getRevealProps(reducedMotion)} className="text-center">

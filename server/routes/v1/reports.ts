@@ -63,7 +63,6 @@ interface ReportDbRow {
   startup_name: string | null;
   plan_name: string;
   plan_slug: string;
-  plan_price_inr: number;
 }
 
 function safeParseJson<T>(raw: string | null, fallback: T): T {
@@ -124,7 +123,6 @@ function serializeReport(db: Database.Database, row: ReportDbRow, includeFullPay
     planId: row.plan_id,
     planName: row.plan_name,
     planSlug: row.plan_slug,
-    planPriceInr: row.plan_price_inr,
     status: row.status,
     progressStep: row.progress_step,
     progressTotal: row.progress_total,
@@ -153,8 +151,7 @@ function getOwnedReportRow(
               i.title as idea_title,
               s.name as startup_name,
               p.name as plan_name,
-              p.slug as plan_slug,
-              p.price_inr as plan_price_inr
+              p.slug as plan_slug
        FROM reports r
        JOIN ideas i ON i.id = r.idea_id
        LEFT JOIN startups s ON s.id = i.startup_id AND s.user_id = r.user_id
@@ -220,8 +217,7 @@ export function createReportsRouter(options?: ReportsRouterOptions) {
                   i.title as idea_title,
                   s.name as startup_name,
                   p.name as plan_name,
-                  p.slug as plan_slug,
-                  p.price_inr as plan_price_inr
+                  p.slug as plan_slug
            FROM reports r
            JOIN ideas i ON i.id = r.idea_id
            LEFT JOIN startups s ON s.id = i.startup_id AND s.user_id = r.user_id
@@ -250,14 +246,6 @@ export function createReportsRouter(options?: ReportsRouterOptions) {
           'VALIDATION_ERROR',
           'Please provide a valid ideaId.',
           parsed.error.flatten().fieldErrors,
-        );
-      }
-
-      if (!config.allowUnpaidReports) {
-        throw new AppError(
-          402,
-          'PAYMENT_REQUIRED',
-          'Report checkout is required when ALLOW_UNPAID_REPORTS=false. Razorpay payments activate in Phase 6.',
         );
       }
 

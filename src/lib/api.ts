@@ -129,8 +129,6 @@ export interface ReportPlan {
   id: string;
   slug: string;
   name: string;
-  priceInr: number;
-  currency: string;
   description: string;
   features: string[];
   isRecommended: boolean;
@@ -173,7 +171,6 @@ export interface ValidationReport {
   planId: string;
   planName: string;
   planSlug: string;
-  planPriceInr: number;
   status: ReportStatus;
   progressStep: number;
   progressTotal: number;
@@ -442,7 +439,6 @@ export interface IntegrationStatusItem {
 export interface SystemStatusResponse {
   integrations: IntegrationStatusItem[];
   flags: {
-    allowUnpaidReports: boolean;
     demoMode: boolean;
     nodeEnv: string;
   };

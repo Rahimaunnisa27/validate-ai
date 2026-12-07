@@ -1,11 +1,8 @@
-import { ArrowRight, Check, Layers, ShieldCheck, Compass, BarChart3 } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight, Layers, ShieldCheck, Compass, BarChart3 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { PublicFooter } from '../../components/public/PublicFooter.tsx';
 import { PublicNavbar } from '../../components/public/PublicNavbar.tsx';
-import { ErrorState, SkeletonCard } from '../../components/ui/States.tsx';
 import { useAuth } from '../../context/AuthContext.tsx';
-import { api, type ReportPlan } from '../../lib/api.ts';
 
 function PublicPageLayout({
   kicker,
@@ -196,96 +193,6 @@ export function HowItWorksPage() {
   );
 }
 
-export function PricingPage() {
-  const { user } = useAuth();
-  const navigate = useNavigate();
-  const [plans, setPlans] = useState<ReportPlan[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const loadPlans = () => {
-    setLoading(true);
-    setError(null);
-    api.plans
-      .list()
-      .then((res) => setPlans(res.plans))
-      .catch((err) => setError(err?.message || 'Failed to load pricing plans.'))
-      .finally(() => setLoading(false));
-  };
-
-  useEffect(() => {
-    loadPlans();
-  }, []);
-
-  return (
-    <PublicPageLayout
-      kicker="Pricing"
-      title="Free workspace. Pay only per validation report."
-      subtitle="Plan prices below are loaded live from the backend report_plans configuration table."
-    >
-      {loading && (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          <SkeletonCard rows={5} />
-          <SkeletonCard rows={5} />
-          <SkeletonCard rows={5} />
-        </div>
-      )}
-
-      {error && <ErrorState message={error} onRetry={loadPlans} />}
-
-      {!loading && !error && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {plans.map((plan) => (
-            <div
-              key={plan.id}
-              className={`rounded-xl border p-6 flex flex-col justify-between ${
-                plan.isRecommended
-                  ? 'border-brand-primary bg-surface-canvas shadow-md'
-                  : 'border-border-hairline bg-surface-canvas'
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-semibold text-ink-primary">{plan.name}</h2>
-                  {plan.isRecommended && (
-                    <span className="text-xs font-semibold text-brand-primary">Recommended</span>
-                  )}
-                </div>
-                <div className="mt-4 flex items-baseline gap-1">
-                  <span className="font-display text-3xl font-bold text-ink-primary tabular-nums">
-                    ₹{plan.priceInr}
-                  </span>
-                  <span className="text-sm text-ink-muted">/ report</span>
-                </div>
-                <p className="mt-3 text-sm text-ink-secondary">{plan.description}</p>
-                <ul className="mt-6 space-y-2.5 border-t border-border-hairline pt-5 text-sm text-ink-secondary">
-                  {plan.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2">
-                      <Check className="h-4 w-4 text-brand-primary shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <button
-                type="button"
-                onClick={() => navigate(user ? '/ideas/new' : '/register')}
-                className={`mt-8 w-full h-11 rounded-lg px-4 text-sm font-medium transition-colors ${
-                  plan.isRecommended
-                    ? 'bg-brand-primary text-white hover:bg-brand-primary-hover'
-                    : 'border border-border-hairline text-ink-primary hover:bg-surface-subtle'
-                }`}
-              >
-                {user ? 'Create Idea Draft' : 'Get Started'}
-              </button>
-            </div>
-          ))}
-        </div>
-      )}
-    </PublicPageLayout>
-  );
-}
-
 export function TermsPage() {
   return (
     <PublicPageLayout
@@ -351,42 +258,6 @@ export function PrivacyPage() {
           <p className="mt-2">
             Inquiries submitted via the Contact page are stored securely to respond to your request.
             We never scrape or sell personal contact records.
-          </p>
-        </section>
-      </div>
-    </PublicPageLayout>
-  );
-}
-
-export function RefundPolicyPage() {
-  return (
-    <PublicPageLayout
-      kicker="Legal"
-      title="Refund Policy"
-      subtitle="Effective November 2026 · Clear rules for pay-per-report purchases in INR."
-    >
-      <div className="space-y-6 text-sm leading-relaxed text-ink-secondary border-t border-border-hairline pt-8">
-        <section>
-          <h2 className="text-base font-semibold text-ink-primary">1. Free Workspace Tools</h2>
-          <p className="mt-2">
-            Account creation, startup management, and the 5-step idea builder are free and incur no
-            charges.
-          </p>
-        </section>
-        <section>
-          <h2 className="text-base font-semibold text-ink-primary">2. Failed Report Generation</h2>
-          <p className="mt-2">
-            If a paid AI validation report job fails after payment verification, you can retry
-            report generation at no additional cost. If a technical failure cannot be resolved, you
-            are eligible for a full refund to your original payment method.
-          </p>
-        </section>
-        <section>
-          <h2 className="text-base font-semibold text-ink-primary">3. Completed Reports</h2>
-          <p className="mt-2">
-            Once a validation report has been generated and delivered, purchases are generally
-            non-refundable unless duplicate billing occurred, in which case duplicate charges are
-            refunded promptly.
           </p>
         </section>
       </div>

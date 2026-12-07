@@ -12,12 +12,15 @@ beforeAll(() => {
 });
 
 describe('VenturePilot AI — Phase 1 API & Security Checks', () => {
-  it('returns system status and feature flags without leaking secret values', async () => {
+  it('returns system status and feature flags without leaking secret values or payment configs', async () => {
     const res = await request(app).get('/api/v1/system/status');
     expect(res.status).toBe(200);
     expect(Array.isArray(res.body.integrations)).toBe(true);
-    expect(typeof res.body.flags.allowUnpaidReports).toBe('boolean');
     expect(typeof res.body.flags.demoMode).toBe('boolean');
+    expect(res.body.flags.allowUnpaidReports).toBeUndefined();
+    expect(
+      res.body.integrations.some((i: { key: string }) => i.key.includes('razorpay')),
+    ).toBe(false);
     const dbItem = res.body.integrations.find((i: { key: string }) => i.key === 'database');
     expect(dbItem.reachable).toBe(true);
     expect(JSON.stringify(res.body)).not.toContain('CHANGE_ME');
@@ -42,11 +45,19 @@ describe('VenturePilot AI — Phase 1 API & Security Checks', () => {
     expect(dashRes.body.summary.totalIdeas).toBe(2);
   });
 
-  it('reads report pricing tiers from the database', async () => {
+  it('reads free validation report tiers from the database without pricing fields', async () => {
     const res = await request(app).get('/api/v1/plans');
     expect(res.status).toBe(200);
     expect(res.body.plans.length).toBe(3);
-    expect(res.body.plans.map((p: { priceInr: number }) => p.priceInr)).toEqual([49, 149, 299]);
+    expect(res.body.plans.map((p: { slug: string }) => p.slug)).toEqual([
+      'basic',
+      'full',
+      'advanced',
+    ]);
+    for (const plan of res.body.plans) {
+      expect(plan.priceInr).toBeUndefined();
+      expect(plan.currency).toBeUndefined();
+    }
   });
 
   it('saves contact form submissions to the database', async () => {

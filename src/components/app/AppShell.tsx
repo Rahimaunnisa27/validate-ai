@@ -3,7 +3,6 @@ import {
   Briefcase,
   Calculator,
   CheckSquare,
-  ChevronDown,
   Compass,
   FileCheck2,
   FilePlus2,
@@ -48,10 +47,6 @@ const WORKSPACE_NAV = [
   { to: '/integrations', label: 'Integration Status', icon: Activity },
 ];
 
-const UPCOMING_PHASES = [
-  { phase: 'Phase 6', items: 'Razorpay Payments & History' },
-];
-
 export function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
   const location = useLocation();
@@ -91,7 +86,6 @@ export function AppShell({
   const reducedMotion = useReducedMotion();
 
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [roadmapOpen, setRoadmapOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
   useEffect(() => {
@@ -160,33 +154,6 @@ export function AppShell({
             );
           })}
         </nav>
-
-        <div className="mt-6 border-t border-border-hairline pt-4">
-          <button
-            type="button"
-            onClick={() => setRoadmapOpen((prev) => !prev)}
-            aria-expanded={roadmapOpen}
-            className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-ink-muted hover:bg-surface-subtle hover:text-ink-secondary transition-colors"
-          >
-            <span>Coming in later phases</span>
-            <ChevronDown
-              className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                roadmapOpen ? 'rotate-180' : ''
-              }`}
-              aria-hidden="true"
-            />
-          </button>
-          {roadmapOpen && (
-            <div className="mt-2 space-y-2.5 px-3 text-xs text-ink-muted">
-              {UPCOMING_PHASES.map((up) => (
-                <div key={up.phase}>
-                  <p className="font-semibold text-ink-secondary">{up.phase}</p>
-                  <p className="mt-0.5 leading-snug">{up.items}</p>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
       </div>
 
       <div className="border-t border-border-hairline p-4">
