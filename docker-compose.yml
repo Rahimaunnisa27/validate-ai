@@ -1,0 +1,32 @@
+services:
+  venturepilot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: venturepilot-ai
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_PATH: /app/data/venturepilot.db
+    ports:
+      # Bind to localhost when running behind Caddy or Nginx on the same host
+      - "127.0.0.1:3000:3000"
+    volumes:
+      # Persist SQLite database, WAL/SHM files, and backups outside the container
+      - ./data:/app/data
+      - ./backups:/app/backups
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/v1/health/ready').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
