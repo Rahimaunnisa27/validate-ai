@@ -1,7 +1,7 @@
 import cookieParser from 'cookie-parser';
 import express from 'express';
-import { config } from './config.ts';
-import { initDatabase } from './db.ts';
+import { assertValidProductionSecrets, config } from './config.ts';
+import { getDb, initDatabase } from './db.ts';
 import { requestLoggerMiddleware } from './middleware/requestLogger.ts';
 import authRouter from './routes/v1/auth.ts';
 import { createCompetitorsRouter, type CompetitorsRouterOptions } from './routes/v1/competitors.ts';
@@ -36,13 +36,14 @@ export function createApiApp(options?: {
   salesOptions?: SalesRouterOptions;
   roadmapOptions?: RoadmapRouterOptions;
 }) {
+  assertValidProductionSecrets(process.env);
   initDatabase(options?.dbPath);
   if (process.env.NODE_ENV !== 'test') {
     void runGeminiStartupCheck();
   }
 
   const app = express();
-  app.set('trust proxy', true);
+  app.set('trust proxy', config.trustProxy);
 
   app.use(requestLoggerMiddleware);
 
@@ -82,6 +83,23 @@ export function createApiApp(options?: {
   app.get('/api/v1/health', (_req, res) => {
     res.json({ ok: true, service: 'venturepilot-api', phase: '5' });
   });
+
+  const handleReadiness: express.RequestHandler = (_req, res) => {
+    try {
+      const db = getDb();
+      const row = db.prepare('SELECT 1 as ok').get() as { ok: number } | undefined;
+      if (row?.ok === 1) {
+        res.status(200).json({ ok: true, status: 'ready', db: 'reachable' });
+        return;
+      }
+    } catch {
+      // Do not expose internal error messages, paths, or stack traces in readiness responses.
+    }
+    res.status(503).json({ ok: false, status: 'not_ready', db: 'unreachable' });
+  };
+
+  app.get('/api/v1/health/ready', handleReadiness);
+  app.get('/api/v1/ready', handleReadiness);
 
   app.use('/api/v1/auth', authRouter);
   app.use('/api/v1/users', usersRouter);

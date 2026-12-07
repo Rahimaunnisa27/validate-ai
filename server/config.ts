@@ -5,6 +5,57 @@ dotenv.config();
 
 const isProd = process.env.NODE_ENV === 'production';
 
+const WEAK_PLACEHOLDER_PATTERNS = [
+  /^CHANGE_ME/i,
+  /^REPLACE_ME/i,
+  /^YOUR_/i,
+  /^EXAMPLE/i,
+  /^DEFAULT/i,
+  /^SECRET$/i,
+  /^PASSWORD$/i,
+];
+
+export function isWeakOrDefaultSecret(value: string | undefined): boolean {
+  if (!value) return true;
+  const trimmed = value.trim();
+  if (trimmed.length < 32) return true;
+  return WEAK_PLACEHOLDER_PATTERNS.some((re) => re.test(trimmed));
+}
+
+export function assertValidProductionSecrets(env: NodeJS.ProcessEnv = process.env): void {
+  if ((env.NODE_ENV || '').trim() !== 'production') {
+    return;
+  }
+
+  for (const envName of ['SECRET_KEY', 'REFRESH_SECRET_KEY'] as const) {
+    const val = env[envName];
+    if (!val || !val.trim()) {
+      throw new Error(
+        `[config] Fatal: ${envName} is required in production and cannot be empty.`,
+      );
+    }
+    const trimmed = val.trim();
+    if (WEAK_PLACEHOLDER_PATTERNS.some((re) => re.test(trimmed))) {
+      throw new Error(
+        `[config] Fatal: ${envName} cannot use a default or example placeholder value in production.`,
+      );
+    }
+    if (trimmed.length < 32) {
+      throw new Error(
+        `[config] Fatal: ${envName} must be at least 32 characters long in production.`,
+      );
+    }
+  }
+
+  if (env.SECRET_KEY!.trim() === env.REFRESH_SECRET_KEY!.trim()) {
+    throw new Error(
+      '[config] Fatal: SECRET_KEY and REFRESH_SECRET_KEY must be distinct values in production.',
+    );
+  }
+}
+
+assertValidProductionSecrets(process.env);
+
 // Ephemeral fallback in development so the app runs cleanly out-of-the-box without leaking hardcoded production keys.
 const devFallbackSecret = crypto.randomBytes(32).toString('hex');
 const devFallbackRefreshSecret = crypto.randomBytes(32).toString('hex');
@@ -14,16 +65,28 @@ function resolveSecret(envName: string, fallback: string): string {
   if (value && value.trim().length >= 16 && !value.startsWith('CHANGE_ME')) {
     return value.trim();
   }
-  if (isProd) {
-    console.warn(`[config] Warning: ${envName} is not set securely in production; generating ephemeral secret.`);
-  }
   return fallback;
+}
+
+function resolveTrustProxy(raw: string | undefined): boolean | number {
+  if (raw === undefined || raw.trim() === '') {
+    return 1;
+  }
+  const normalized = raw.trim().toLowerCase();
+  if (normalized === 'true') return true;
+  if (normalized === 'false') return false;
+  const parsed = Number(normalized);
+  if (Number.isInteger(parsed) && parsed >= 0) {
+    return parsed;
+  }
+  return 1;
 }
 
 export const config = {
   port: Number(process.env.PORT) || 3000,
   nodeEnv: process.env.NODE_ENV || 'development',
   isProd,
+  trustProxy: resolveTrustProxy(process.env.TRUST_PROXY),
   appUrl: process.env.APP_URL || 'http://localhost:3000',
   frontendUrl: process.env.FRONTEND_URL || 'http://localhost:3000',
   corsOrigins: (process.env.CORS_ORIGINS || 'http://localhost:3000')

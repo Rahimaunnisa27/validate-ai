@@ -14,6 +14,7 @@ All endpoints return JSON. Error responses follow a consistent envelope:
 
 ## Health & System
 - `GET /api/v1/health` — Returns `{ ok: true, service: "venturepilot-api", phase: "5" }`.
+- `GET /api/v1/health/ready` (alias `/api/v1/ready`) — Verifies SQLite database reachability (`SELECT 1`), returning `200 { ok: true, status: "ready", db: "reachable" }` or `503 { ok: false, status: "not_ready", db: "unreachable" }` with zero internal details or secrets.
 - `GET /api/v1/system/status` — Returns configuration & reachability status for Database, Auth, LLM, Sonar, Embeddings, and SMTP Email without exposing secrets.
 
 ## Authentication (`/api/v1/auth`)

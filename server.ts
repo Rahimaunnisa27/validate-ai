@@ -1,14 +1,15 @@
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
-import { createServer as createViteServer } from 'vite';
 import { createApiApp } from './server/app.ts';
-import { config } from './server/config.ts';
+import { assertValidProductionSecrets, config } from './server/config.ts';
 
 async function startServer() {
+  assertValidProductionSecrets(process.env);
   const app = createApiApp();
 
   if (config.nodeEnv !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
