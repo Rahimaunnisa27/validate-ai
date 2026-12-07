@@ -12,12 +12,17 @@ import {
   Target,
 } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { useRef, useState } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PublicFooter } from '../../components/public/PublicFooter.tsx';
 import { PublicNavbar } from '../../components/public/PublicNavbar.tsx';
-import { HeroDashboardPreview } from '../../components/public/HeroDashboardPreview.tsx';
 import { useAuth } from '../../context/AuthContext.tsx';
+
+const HeroDashboardPreview = lazy(() =>
+  import('../../components/public/HeroDashboardPreview.tsx').then((m) => ({
+    default: m.HeroDashboardPreview,
+  })),
+);
 import {
   MOTION_DURATIONS,
   MOTION_EASE,
@@ -255,7 +260,16 @@ export function LandingPage() {
               </div>
 
               <div className="lg:col-span-6">
-                <HeroDashboardPreview />
+                <Suspense
+                  fallback={
+                    <div
+                      aria-hidden="true"
+                      className="h-[340px] rounded-2xl border border-border-hairline bg-surface-subtle animate-pulse"
+                    />
+                  }
+                >
+                  <HeroDashboardPreview />
+                </Suspense>
               </div>
             </div>
           </div>
