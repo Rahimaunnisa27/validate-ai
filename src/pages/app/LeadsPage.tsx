@@ -1026,8 +1026,8 @@ export function LeadsPage() {
 
         {/* Kanban Pipeline Board */}
         {!loading && !error && leads.length > 0 && viewMode === 'kanban' && (
-          <div className="overflow-x-auto pb-2">
-            <div className="grid min-w-[1260px] grid-cols-6 gap-3">
+          <div className="overflow-x-auto snap-x snap-mandatory lg:snap-none pb-2">
+            <div className="flex gap-3 lg:grid lg:min-w-[1260px] lg:grid-cols-6">
               {LEAD_STAGES.map((stage) => {
                 const stageLeads = filteredLeads.filter((l) => l.status === stage);
                 const isOver = dragOverStage === stage;
@@ -1046,7 +1046,7 @@ export function LeadsPage() {
                       setDraggedLeadId(null);
                       if (id) void handleMoveStage(id, stage);
                     }}
-                    className={`flex min-h-[420px] flex-col rounded-xl border p-3 transition-colors ${
+                    className={`flex min-h-[380px] lg:min-h-[420px] w-[82vw] max-w-[320px] sm:w-[270px] shrink-0 snap-start lg:w-auto lg:min-w-0 lg:shrink flex-col rounded-xl border p-3 transition-colors ${
                       isOver
                         ? 'border-brand-primary bg-brand-primary/5'
                         : 'border-border-hairline bg-surface-canvas'

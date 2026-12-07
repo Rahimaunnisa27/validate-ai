@@ -29,6 +29,7 @@ import {
   ErrorState,
   SkeletonCard,
 } from '../../components/ui/States.tsx';
+import { useIsMobile } from '../../lib/useIsMobile.ts';
 import {
   api,
   ApiClientError,
@@ -76,6 +77,7 @@ const SCENARIO_LABELS: Record<ScenarioKey, string> = {
 };
 
 export function FinancePage() {
+  const isMobile = useIsMobile();
   const [plans, setPlans] = useState<FinancialPlan[]>([]);
   const [startups, setStartups] = useState<Startup[]>([]);
   const [ideas, setIdeas] = useState<Idea[]>([]);
@@ -762,7 +764,7 @@ export function FinancePage() {
               </form>
 
               {/* Right Column: Computed Metrics, Charts, Comparison, AI Interpretation */}
-              <div className="lg:col-span-7 space-y-6">
+              <div className="lg:col-span-7 min-w-0 space-y-6">
                 {currentScenarioData && previewComputed && (
                   <>
                     {/* Scenario Switcher */}
@@ -897,20 +899,28 @@ export function FinancePage() {
 
                     {/* Recharts Visualizations */}
                     <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-                      <div className="rounded-xl border border-border-hairline bg-surface-canvas p-5">
+                      <div className="min-w-0 rounded-xl border border-border-hairline bg-surface-canvas p-5">
                         <h4 className="font-display text-sm font-bold text-ink-primary">
                           12-Month Revenue vs. Costs ({SCENARIO_LABELS[activeScenario]})
                         </h4>
                         <p className="mt-0.5 text-xs text-ink-muted">
                           Monthly operating revenue compared against total expenses
                         </p>
-                        <div className="mt-4 h-64 w-full">
+                        <div className="mt-4 h-64 w-full min-w-0">
                           <ResponsiveContainer width="100%" height="100%">
-                            <BarChart data={revenueCostChartData}>
+                            <BarChart
+                              data={revenueCostChartData}
+                              margin={isMobile ? { top: 8, right: 8, left: -12, bottom: 0 } : undefined}
+                            >
                               <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                              <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#64748B' }} />
+                              <XAxis
+                                dataKey="label"
+                                interval={isMobile ? 'preserveStartEnd' : 0}
+                                tick={{ fontSize: isMobile ? 10 : 11, fill: '#64748B' }}
+                              />
                               <YAxis
-                                tick={{ fontSize: 11, fill: '#64748B' }}
+                                width={isMobile ? 42 : 60}
+                                tick={{ fontSize: isMobile ? 10 : 11, fill: '#64748B' }}
                                 tickFormatter={(v: number) =>
                                   Math.abs(v) >= 1000 ? `${Math.round(v / 1000)}k` : String(v)
                                 }
@@ -936,20 +946,28 @@ export function FinancePage() {
                         </div>
                       </div>
 
-                      <div className="rounded-xl border border-border-hairline bg-surface-canvas p-5">
+                      <div className="min-w-0 rounded-xl border border-border-hairline bg-surface-canvas p-5">
                         <h4 className="font-display text-sm font-bold text-ink-primary">
                           12-Month Cash Balance Across Scenarios
                         </h4>
                         <p className="mt-0.5 text-xs text-ink-muted">
                           Starting from {formatInr(inputs.initialInvestment)} initial investment
                         </p>
-                        <div className="mt-4 h-64 w-full">
+                        <div className="mt-4 h-64 w-full min-w-0">
                           <ResponsiveContainer width="100%" height="100%">
-                            <LineChart data={cashBalanceChartData}>
+                            <LineChart
+                              data={cashBalanceChartData}
+                              margin={isMobile ? { top: 8, right: 8, left: -12, bottom: 0 } : undefined}
+                            >
                               <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                              <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#64748B' }} />
+                              <XAxis
+                                dataKey="label"
+                                interval={isMobile ? 'preserveStartEnd' : 0}
+                                tick={{ fontSize: isMobile ? 10 : 11, fill: '#64748B' }}
+                              />
                               <YAxis
-                                tick={{ fontSize: 11, fill: '#64748B' }}
+                                width={isMobile ? 42 : 60}
+                                tick={{ fontSize: isMobile ? 10 : 11, fill: '#64748B' }}
                                 tickFormatter={(v: number) =>
                                   Math.abs(v) >= 1000 ? `${Math.round(v / 1000)}k` : String(v)
                                 }
@@ -990,14 +1008,14 @@ export function FinancePage() {
                     </div>
 
                     {/* 3-Scenario Comparison Table */}
-                    <div className="rounded-xl border border-border-hairline bg-surface-canvas overflow-hidden">
+                    <div className="min-w-0 rounded-xl border border-border-hairline bg-surface-canvas overflow-hidden">
                       <div className="border-b border-border-hairline px-5 py-3.5">
                         <h4 className="font-display text-sm font-bold text-ink-primary">
                           Scenario Sensitivity Matrix
                         </h4>
                       </div>
                       <div className="overflow-x-auto">
-                        <table className="w-full text-left text-xs">
+                        <table className="min-w-[520px] sm:min-w-0 w-full text-left text-xs">
                           <thead className="bg-surface-subtle text-ink-secondary border-b border-border-hairline">
                             <tr>
                               <th className="px-4 py-2.5 font-semibold">Metric</th>

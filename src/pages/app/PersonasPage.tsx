@@ -506,7 +506,7 @@ export function PersonasPage() {
 
             {/* Right Detail / Edit Panel */}
             {selectedPersona && (
-              <section className="lg:col-span-8 rounded-xl border border-border-hairline bg-surface-canvas p-6 space-y-5">
+              <section className="lg:col-span-8 min-w-0 rounded-xl border border-border-hairline bg-surface-canvas p-6 space-y-5">
                 {!editing ? (
                   <>
                     <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border-hairline pb-4">

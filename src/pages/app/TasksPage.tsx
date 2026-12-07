@@ -435,7 +435,7 @@ export function TasksPage() {
 
         {/* Kanban Board */}
         {!loading && !error && tasks.length > 0 && (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:pb-0 lg:snap-none">
             {TASK_STATUSES.map((status) => {
               const columnTasks = tasksByStatus[status];
               const columnTitle = TASK_STATUS_LABELS[status];
@@ -445,7 +445,7 @@ export function TasksPage() {
                   key={status}
                   onDragOver={handleDragOver}
                   onDrop={(e) => handleDrop(e, status)}
-                  className="flex flex-col rounded-xl border border-border-hairline bg-surface-subtle/50 p-4 min-h-[480px]"
+                  className="flex flex-col rounded-xl border border-border-hairline bg-surface-subtle/50 p-4 min-h-[380px] lg:min-h-[480px] w-[84vw] max-w-[340px] sm:w-[320px] shrink-0 snap-start lg:w-auto lg:min-w-0 lg:shrink"
                 >
                   <div className="flex items-center justify-between pb-3 border-b border-border-hairline">
                     <div className="flex items-center gap-2">

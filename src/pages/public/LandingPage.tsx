@@ -185,7 +185,7 @@ export function LandingPage() {
 
           <div className="mx-auto max-w-[1200px] px-6">
             <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-              <div className="lg:col-span-6">
+              <div className="lg:col-span-6 min-w-0">
                 <p className="text-sm font-medium text-brand-primary">
                   Startup Validation & Execution Workspace
                 </p>
@@ -259,7 +259,7 @@ export function LandingPage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-6">
+              <div className="lg:col-span-6 min-w-0">
                 <Suspense
                   fallback={
                     <div

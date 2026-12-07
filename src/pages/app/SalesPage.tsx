@@ -437,7 +437,7 @@ export function SalesPage() {
             {selectedRecord && draftPlaybook && (
               <form
                 onSubmit={(e) => void handleSaveChanges(e)}
-                className="lg:col-span-8 rounded-xl border border-border-hairline bg-surface-canvas p-6 space-y-6"
+                className="lg:col-span-8 min-w-0 rounded-xl border border-border-hairline bg-surface-canvas p-6 space-y-6"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-hairline pb-4">
                   <div className="flex-1 min-w-[220px]">

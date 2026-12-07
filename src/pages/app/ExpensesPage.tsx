@@ -36,6 +36,7 @@ import { AppShell } from '../../components/app/AppShell.tsx';
 import { Modal } from '../../components/ui/Modal.tsx';
 import { EmptyState, ErrorState, SkeletonCard } from '../../components/ui/States.tsx';
 import { api, ApiClientError } from '../../lib/api.ts';
+import { useIsMobile } from '../../lib/useIsMobile.ts';
 import {
   EXPENSE_CATEGORIES,
   PAYMENT_METHODS,
@@ -64,6 +65,7 @@ function formatInr(value: number): string {
 
 export function ExpensesPage() {
   const formId = useId();
+  const isMobile = useIsMobile();
   const [expenses, setExpenses] = useState<ExpenseRecord[]>([]);
   const [summary, setSummary] = useState<ExpenseSummary | null>(null);
   const [budgetComparison, setBudgetComparison] = useState<BudgetVsActualComparison[]>([]);
@@ -369,7 +371,7 @@ export function ExpensesPage() {
             {/* Recharts Visualizations Grid */}
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               {/* Category Breakdown (Pie / Bar) */}
-              <div className="rounded-xl border border-border-hairline bg-surface-canvas p-5 shadow-2xs">
+              <div className="min-w-0 rounded-xl border border-border-hairline bg-surface-canvas p-5 shadow-2xs">
                 <div className="flex items-center gap-2 mb-4">
                   <PieIcon className="h-4 w-4 text-brand-primary" />
                   <h3 className="font-display text-sm font-bold text-ink-primary">
@@ -382,7 +384,7 @@ export function ExpensesPage() {
                     No expense data for this month
                   </div>
                 ) : (
-                  <div className="h-64 w-full">
+                  <div className="h-64 w-full min-w-0">
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
                         <Pie
@@ -390,10 +392,13 @@ export function ExpensesPage() {
                           dataKey="value"
                           nameKey="name"
                           cx="50%"
-                          cy="50%"
-                          outerRadius={80}
-                          label={({ name, percent }) =>
-                            `${name} (${((percent || 0) * 100).toFixed(0)}%)`
+                          cy={isMobile ? '44%' : '50%'}
+                          outerRadius={isMobile ? 64 : 80}
+                          label={
+                            isMobile
+                              ? false
+                              : ({ name, percent }) =>
+                                  `${name} (${((percent || 0) * 100).toFixed(0)}%)`
                           }
                           labelLine={false}
                         >
@@ -410,6 +415,7 @@ export function ExpensesPage() {
                             'Spent',
                           ]}
                         />
+                        {isMobile && <Legend wrapperStyle={{ fontSize: 11 }} />}
                       </PieChart>
                     </ResponsiveContainer>
                   </div>
@@ -417,7 +423,7 @@ export function ExpensesPage() {
               </div>
 
               {/* Monthly Trend (Bar) */}
-              <div className="rounded-xl border border-border-hairline bg-surface-canvas p-5 shadow-2xs">
+              <div className="min-w-0 rounded-xl border border-border-hairline bg-surface-canvas p-5 shadow-2xs">
                 <div className="flex items-center gap-2 mb-4">
                   <TrendingUp className="h-4 w-4 text-brand-primary" />
                   <h3 className="font-display text-sm font-bold text-ink-primary">
@@ -430,12 +436,20 @@ export function ExpensesPage() {
                     No historical expense trend available
                   </div>
                 ) : (
-                  <div className="h-64 w-full">
+                  <div className="h-64 w-full min-w-0">
                     <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={monthlyTrendData}>
+                      <BarChart
+                        data={monthlyTrendData}
+                        margin={isMobile ? { top: 8, right: 8, left: -12, bottom: 8 } : undefined}
+                      >
                         <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
-                        <XAxis dataKey="month" textAnchor="end" tick={{ fontSize: 11 }} />
-                        <YAxis tick={{ fontSize: 11 }} />
+                        <XAxis
+                          dataKey="month"
+                          textAnchor={isMobile ? 'middle' : 'end'}
+                          interval="preserveStartEnd"
+                          tick={{ fontSize: isMobile ? 10 : 11 }}
+                        />
+                        <YAxis width={isMobile ? 42 : 60} tick={{ fontSize: isMobile ? 10 : 11 }} />
                         <Tooltip
                           formatter={(value: unknown) => [
                             formatInr(Number(value) || 0),
@@ -451,7 +465,7 @@ export function ExpensesPage() {
             </div>
 
             {/* Budget vs Actual Comparison Chart */}
-            <div className="rounded-xl border border-border-hairline bg-surface-canvas p-5 shadow-2xs">
+            <div className="min-w-0 rounded-xl border border-border-hairline bg-surface-canvas p-5 shadow-2xs">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <BarChart3 className="h-4 w-4 text-brand-primary" />
@@ -473,12 +487,31 @@ export function ExpensesPage() {
                   No budget or expense data to compare for this month. Click "Set Budget" or "Record Expense" above.
                 </div>
               ) : (
-                <div className="h-72 w-full">
+                <div className="h-72 w-full min-w-0">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={budgetVsActualData} margin={{ top: 10, right: 30, left: 10, bottom: 25 }}>
+                    <BarChart
+                      data={budgetVsActualData}
+                      margin={
+                        isMobile
+                          ? { top: 8, right: 8, left: -12, bottom: 48 }
+                          : { top: 10, right: 30, left: 10, bottom: 32 }
+                      }
+                    >
                       <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
-                      <XAxis dataKey="category" angle={-15} textAnchor="end" interval={0} tick={{ fontSize: 10 }} />
-                      <YAxis tick={{ fontSize: 11 }} />
+                      <XAxis
+                        dataKey="category"
+                        angle={isMobile ? -32 : -15}
+                        textAnchor="end"
+                        interval={0}
+                        height={isMobile ? 56 : 36}
+                        tick={{ fontSize: 10 }}
+                        tickFormatter={
+                          isMobile
+                            ? (val: string) => (val.length > 10 ? `${val.slice(0, 9)}…` : val)
+                            : undefined
+                        }
+                      />
+                      <YAxis width={isMobile ? 44 : 60} tick={{ fontSize: isMobile ? 10 : 11 }} />
                       <Tooltip formatter={(value: unknown) => [formatInr(Number(value) || 0)]} />
                       <Legend />
                       <Bar dataKey="budgeted" name="Budgeted" fill="#0284c7" radius={[4, 4, 0, 0]} />

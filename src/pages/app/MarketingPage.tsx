@@ -472,7 +472,7 @@ export function MarketingPage() {
 
             {/* Selected Campaign Detail / Editor */}
             {selectedCampaign && (
-              <section className="lg:col-span-8 rounded-xl border border-border-hairline bg-surface-canvas p-6 space-y-6">
+              <section className="lg:col-span-8 min-w-0 rounded-xl border border-border-hairline bg-surface-canvas p-6 space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border-hairline pb-4">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">

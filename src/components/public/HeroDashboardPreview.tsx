@@ -76,7 +76,7 @@ export function HeroDashboardPreview() {
           </span>
         </div>
 
-        <div className="mt-4 grid grid-cols-3 gap-3">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="rounded-lg bg-surface-subtle p-3 border border-border-hairline">
             <p className="text-xs text-ink-muted">Clarity Score</p>
             <p className="mt-1 font-mono text-lg font-semibold text-ink-primary tabular-nums">
@@ -104,7 +104,7 @@ export function HeroDashboardPreview() {
             </p>
             <span className="text-xs text-ink-muted">0–10 scale</span>
           </div>
-          <div className="h-44 w-full">
+          <div className="h-44 w-full min-w-0">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={SAMPLE_SCORES} margin={{ top: 4, right: 4, left: -24, bottom: 0 }}>
                 <XAxis
