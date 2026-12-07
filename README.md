@@ -1,4 +1,4 @@
-# VenturePilot AI (Phases 1–4)
+# VenturePilot AI (Phases 1–5)
 
 Turn a business idea into a validated, structured, actionable startup plan.
 
@@ -12,7 +12,7 @@ Turn a business idea into a validated, structured, actionable startup plan.
    ```bash
    npm install
    ```
-2. **Configure environment** (set `GEMINI_API_KEY` in AI Studio Secrets or `.env` for Phase 2/3 AI features, and optionally `SONAR_API_KEY` or `DEMO_MODE=true` for market/competitor citations):
+2. **Configure environment** (set `GEMINI_API_KEY` in AI Studio Secrets or `.env` for Phase 2–5 AI features, and optionally `SONAR_API_KEY` or `DEMO_MODE=true` for market/competitor citations):
    ```bash
    cp .env.example .env
    ```
@@ -27,9 +27,9 @@ Turn a business idea into a validated, structured, actionable startup plan.
 - **Type check**: `npm run lint`
 - **Production frontend build**: `npm run build`
 - **Automated API & Security tests**: `npm test`
-- **Live end-to-end smoke check**: `npm run smoke` (logs in as demo founder, runs live report generation + PDF export, tests Financial Planner save/dashboard/edit/delete, Customer Personas generate/edit/delete, Market Research run/reopen/delete, Competitor Analysis CRUD/differentiation/discovery check, Leads CRUD/notes/stage move/CSV formula guard/export, Marketing Strategy generate/budget-100%/edit/delete, and Sales Assistant generate/notice/edit/delete)
+- **Live end-to-end smoke check**: `npm run smoke` (logs in as demo founder, runs live report generation + PDF export, tests Financial Planner, Customer Personas, Market Research, Competitor Analysis, Leads & CSV formula guard, Marketing Strategy, Sales Assistant, Tasks & Kanban, Startup Roadmap, and Expense Tracker + Category Budgets)
 
-## Included Scope (Phases 1–4)
-- **Public Pages**: Landing, About, Features, How It Works, Pricing (from `report_plans` DB table), Contact (saved to `contact_messages`), Terms, Privacy, Refund Policy, Integration Status.
+## Included Scope (Phases 1–5)
+- **Public Pages**: Landing, About, Features, How It Works, Contact (saved to `contact_messages`), Terms, Privacy, Integration Status.
 - **Auth & Security**: Registration, login, logout, refresh token rotation, forgot/reset password (single-use expiring token), `httpOnly` cookie auth + in-memory Bearer fallback, ownership isolation (`404` on cross-user access), rate limiting, audit logs.
-- **Authenticated Workspace**: Dashboard (`GET /api/v1/dashboard` with real Financial Overview and real Lead stage counts), Startups CRUD, 5-Step Idea Submission Form with debounced backend autosave & draft restoration, Ideas list, Validation Reports (`/reports`, `/reports/:id`) with 18 sections, 6 scores, evidence labels, per-user cosine similarity, free failed-job retry, and `pdfkit` PDF export, Financial Planner (`/finance`), Customer Personas (`/personas`), Market Research (`/research`), Competitor Analysis (`/competitors`), Leads & Kanban Pipeline (`/leads`) with notes timeline & 2 MB formula-guarded CSV import/export, Marketing Strategy (`/marketing`) with budget-tiered plans & verified 100% allocation splits, and Sales Assistant (`/sales`) with editable copy/save playbooks and no auto-sending.
+- **Authenticated Workspace**: Dashboard (`GET /api/v1/dashboard` with real Financial Overview, Lead stage counts, pending/completed task counts, upcoming tasks, and total expenses), Startups CRUD, 5-Step Idea Submission Form with debounced backend autosave & draft restoration, Ideas list, free AI Validation Reports (`/reports`, `/reports/:id`) with 18 sections, 6 scores, evidence labels, per-user cosine similarity, free failed-job retry, and `pdfkit` PDF export, Financial Planner (`/finance`), Customer Personas (`/personas`), Market Research (`/research`), Competitor Analysis (`/competitors`), Leads & Kanban Pipeline (`/leads`) with notes timeline & 2 MB formula-guarded CSV import/export, Marketing Strategy (`/marketing`) with budget-tiered plans & verified 100% allocation splits, Sales Assistant (`/sales`) with editable copy/save playbooks, Startup Roadmap (`/roadmap`) with 30/60/90-day AI plans synced to tasks, Tasks & Execution Kanban (`/tasks`), and Expense Tracker (`/expenses`) with monthly category budgets and Recharts analytics.

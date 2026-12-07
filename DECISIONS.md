@@ -7,7 +7,7 @@
 
 ## 2. Database & Migration Strategy
 - **Decision**: All tables (`users`, `refresh_tokens`, `password_reset_tokens`, `startups`, `ideas`, `report_plans`, `contact_messages`, `audit_logs`) are created and evolved through versioned SQL migrations in `server/migrations.ts` tracked by `schema_migrations`, with `PRAGMA foreign_keys = ON` and composite indexes on `(user_id, created_at)`.
-- **Plans Seeding**: `report_plans` is seeded idempotently on first boot with Basic (₹49), Full (₹149, recommended), and Advanced (₹299) so pricing is DB-driven and editable without code changes.
+- **Plans Seeding**: `report_plans` is seeded idempotently with Basic (`basic`), Full (`full`, recommended), and Advanced (`advanced`) report tiers (`price_inr = 0`) so tier metadata is DB-driven while report generation remains completely free.
 
 ## 3. Cookie Security Across Localhost and Iframe Previews
 - **Decision**: Auth cookies (`vp_access_token`, `vp_refresh_token`) are always `httpOnly`. When served over HTTPS (such as the AI Studio preview iframe), `Secure` and `SameSite=None` are applied; on local HTTP `localhost`, `SameSite=Lax` is used so browsers accept and attach cookies cleanly in both contexts.
@@ -15,8 +15,8 @@
 ## 4. Typography & Visual System
 - **Decision**: Defined `#5B21B6` (primary deep purple), `#4F46E5` (secondary indigo), `#2563EB` (accent blue), `#FFFFFF`, and `#F8F9FB` as Tailwind v4 `@theme` tokens in `src/index.css`. Used `Plus Jakarta Sans` for display headings, `DM Sans` for body copy, and `JetBrains Mono` (`tabular-nums`) for numeric telemetry.
 
-## 5. Phase 1 Feature Boundaries ("Nothing Fake")
-- **Decision**: Unbuilt Phase 2–6 modules (AI Validation Reports, Market Research, Competitors, Financial Planning, Personas, Leads, Marketing, Sales, Tasks, Expenses, Razorpay Checkout) are omitted from active navigation or placed inside a collapsed "Coming in later phases" sidebar disclosure. Idea Detail clearly explains that AI Validation activates in Phase 2 rather than simulating output.
+## 5. Feature Scope Discipline ("Nothing Fake")
+- **Decision**: During early phase rollouts, unbuilt modules are omitted from active navigation rather than simulated with mock UI screens. All modules now live through Phase 5 run against real SQLite tables, deterministic calculators, or live configured LLM/research APIs.
 
 ## 6. Explicit Demo Seed Account (`npm run seed`)
 - **Decision**: Added `server/seed.ts` invoked explicitly via `npm run seed` (never auto-seeded on boot or exposed in frontend code) so presenters have real database rows without introducing fake UI mock data.
@@ -56,4 +56,12 @@
 - **Kanban Optimistic Moves & Rollback**: Drag-and-drop and the accessible `"Move to..."` selector apply optimistic UI stage updates immediately, persist via `PATCH /api/v1/leads/:id/stage`, and roll back cleanly if the server request fails.
 - **Marketing Strategy Budget Verification**: `classifyBudgetTier` segments budgets into `low` (`< ₹50,000`), `medium` (`₹50,000–₹3,00,000`), and `high` (`> ₹3,00,000`). `verifyAndNormalizeBudgetAllocation` rejects zero/negative/non-finite allocations and deterministically reconciles rounding drift so percentages always sum to `100` and currency amounts sum exactly to `budget`. Every generated/saved campaign is labelled `"AI interpretation"`.
 - **Sales Assistant Draft Safety**: Outreach and follow-up drafts are generated as editable playbooks (`sales_playbooks`) with Copy and Save controls and an explicit visible notice confirming drafts are never sent automatically.
+
+## 12. Phase 5: Startup Roadmap, Kanban Tasks, and Expense Tracker
+- **Unified Tasks Table**: AI-generated 30/60/90-day roadmap plans (`roadmap_plans` via `server/services/roadmapAi.ts`) write generated action items directly into the `tasks` table with `roadmap_plan_id` foreign keys (`ON DELETE CASCADE`) and carry the `"AI interpretation"` label. Users can view roadmap timelines or drag-and-drop tasks across `todo`, `in_progress`, and `completed` Kanban columns (`PATCH /api/v1/tasks/:id/status`) with real completion percentages synced back to roadmap details and the Dashboard.
+- **Expense Tracking & Monthly Budgets**: `expenses` and `expense_budgets` track real spending by category, month (`YYYY-MM`), and `payment_method`, computing category breakdowns, 12-month trends, and budget-vs-actual variance deterministically on the server for Recharts visualizations and Dashboard totals.
+
+## 13. Intentional Exclusion of Payments, Pricing & Refunds (`007_remove_payments`)
+- **Decision**: Payments, subscription/report pricing, paywalls, and refund flows are intentionally excluded from VenturePilot AI. All validation reports and workspace features are free for all users (no paid checkout or gating).
+- **Schema Handling (`report_plans`)**: Migration `007_remove_payments` drops any legacy payment tables if present and sets `price_inr = 0` rather than dropping `report_plans`, because `reports.plan_id` enforces a `FOREIGN KEY (plan_id) REFERENCES report_plans(id)` constraint and `reports`, `dashboard`, and `reportPipeline` join `report_plans` for report depth tier metadata (`plan_name`, `plan_slug`). Price fields (`price_inr`, `currency`) are no longer read or exposed by `/api/v1/plans`, `/api/v1/reports`, or the frontend.
 

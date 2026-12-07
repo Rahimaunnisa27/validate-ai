@@ -13,8 +13,8 @@ All endpoints return JSON. Error responses follow a consistent envelope:
 ```
 
 ## Health & System
-- `GET /api/v1/health` — Returns `{ ok: true, service: "venturepilot-api", phase: "4" }`.
-- `GET /api/v1/system/status` — Returns configuration & reachability status for Database, Auth, LLM, Sonar, Embeddings, Razorpay, Webhook Secret, and SMTP Email without exposing secrets.
+- `GET /api/v1/health` — Returns `{ ok: true, service: "venturepilot-api", phase: "5" }`.
+- `GET /api/v1/system/status` — Returns configuration & reachability status for Database, Auth, LLM, Sonar, Embeddings, and SMTP Email without exposing secrets.
 
 ## Authentication (`/api/v1/auth`)
 - `POST /api/v1/auth/register` — Creates user (`fullName`, `email`, `password` min 8 chars), sets `httpOnly` access + refresh cookies. Rate-limited.
@@ -29,7 +29,7 @@ All endpoints return JSON. Error responses follow a consistent envelope:
 - `PATCH /api/v1/users/me` — Updates `fullName`, `role`, `timezone`, and optionally changes password (requires `currentPassword`).
 
 ## Dashboard (`/api/v1/dashboard`) — Auth Required
-- `GET /api/v1/dashboard` — Returns real DB counts (`totalIdeas`, `submittedIdeas`, `draftIdeas`, `activeStartups`, `completedReports`, `savedFinancialPlans`, `savedPersonas`, `savedResearchRuns`, `savedCompetitors`, `totalLeads`, `leadConversionRate`, `leadsByStage`, `savedMarketingCampaigns`, `savedSalesPlaybooks`), `financialOverview`, `recentIdeas`, `recentStartups`, and `recentReports`.
+- `GET /api/v1/dashboard` — Returns real DB counts (`totalIdeas`, `submittedIdeas`, `draftIdeas`, `activeStartups`, `completedReports`, `savedFinancialPlans`, `savedPersonas`, `savedResearchRuns`, `savedCompetitors`, `totalLeads`, `leadConversionRate`, `leadsByStage`, `savedMarketingCampaigns`, `savedSalesPlaybooks`, `totalTasks`, `pendingTasks`, `completedTasks`, `taskCompletionRate`, `totalExpenses`, `savedRoadmaps`), `upcomingTasks`, `financialOverview`, `recentIdeas`, `recentStartups`, and `recentReports`.
 
 ## Startups (`/api/v1/startups`) — Auth Required
 - `GET /api/v1/startups?limit=50&offset=0` — Paginated list of startups owned by current user.
@@ -110,6 +110,30 @@ All endpoints return JSON. Error responses follow a consistent envelope:
 - `PATCH /api/v1/sales/:id` — Save edits to playbook and drafts (`404` if not owned).
 - `DELETE /api/v1/sales/:id` — Delete saved playbook (`404` if not owned).
 
+## Startup Roadmap (`/api/v1/roadmap`) — Auth Required (Phase 5)
+- `GET /api/v1/roadmap?ideaId=...` — List saved 30/60/90-day roadmap plans owned by user.
+- `POST /api/v1/roadmap/generate` — Generate a 30, 60, or 90-day execution roadmap from a saved idea or validation report via Gemini Flash (labelled `"AI interpretation"`), persisting both the roadmap plan and synced tasks into `tasks` (`404` if linked `ideaId`/`reportId` is not owned).
+- `GET /api/v1/roadmap/:id` — Fetch saved roadmap plan, linked tasks, and real task completion percentage (`404` if not owned).
+- `DELETE /api/v1/roadmap/:id` — Delete roadmap plan and cascade-delete its synced tasks (`404` if not owned).
+
+## Tasks & Execution (`/api/v1/tasks`) — Auth Required (Phase 5)
+- `GET /api/v1/tasks?status=...&priority=...&ideaId=...&roadmapPlanId=...&search=...` — List tasks owned by user ordered by `sort_order`, `due_date`, and `created_at`.
+- `POST /api/v1/tasks` — Create task (`title`, `description`, `priority`, `startDate`, `dueDate`, `status`, `notes`, `expectedOutcome`, optional `ideaId`/`roadmapPlanId`).
+- `GET /api/v1/tasks/:id` — Fetch task by ID (`404` if not owned).
+- `PATCH /api/v1/tasks/:id` — Update task details, status, priority, dates, or notes (`404` if not owned).
+- `PATCH /api/v1/tasks/:id/status` — Move task across Kanban columns (`todo`, `in_progress`, `completed`) and update `sortOrder` (`404` if not owned).
+- `DELETE /api/v1/tasks/:id` — Delete task (`404` if not owned).
+
+## Expenses & Budgets (`/api/v1/expenses`) — Auth Required (Phase 5)
+- `GET /api/v1/expenses?month=YYYY-MM&category=...` — List expenses owned by user plus real totals, category breakdown, and 12-month trend (`summary`).
+- `POST /api/v1/expenses` — Record expense (`amount`, `category`, `date`, `paymentMethod`, `description`, optional `startupId`).
+- `GET /api/v1/expenses/:id` — Fetch expense by ID (`404` if not owned).
+- `PATCH /api/v1/expenses/:id` — Update expense (`404` if not owned).
+- `DELETE /api/v1/expenses/:id` — Delete expense (`404` if not owned).
+- `GET /api/v1/expenses/budgets?month=YYYY-MM` — List category budgets for a month alongside budget vs actual spending comparison.
+- `POST /api/v1/expenses/budgets` — Create or update monthly budget for a category.
+- `DELETE /api/v1/expenses/budgets/:id` — Delete category budget (`404` if not owned).
+
 ## Public Data
-- `GET /api/v1/plans` — Lists active report pricing tiers from `report_plans`.
+- `GET /api/v1/plans` — Lists active validation report tiers (`basic`, `full`, `advanced`) from `report_plans` (all tiers are free; no price fields exposed).
 - `POST /api/v1/contact` — Validates and saves contact message to `contact_messages`. Rate-limited.
