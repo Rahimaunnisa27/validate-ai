@@ -14,7 +14,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { useCallback, useEffect, useId, useMemo, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { AppShell } from '../../components/app/AppShell.tsx';
 import { Modal } from '../../components/ui/Modal.tsx';
 import { EmptyState, ErrorState, SkeletonCard } from '../../components/ui/States.tsx';
@@ -87,6 +87,31 @@ export function TasksPage() {
 
   // Move-to menu open popover
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
+  const menuTriggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  useEffect(() => {
+    if (!activeMenuId) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        const trigger = menuTriggerRefs.current[activeMenuId];
+        setActiveMenuId(null);
+        trigger?.focus();
+      }
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target?.closest(`[data-task-menu="${activeMenuId}"]`)) {
+        setActiveMenuId(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('mousedown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('mousedown', onPointerDown);
+    };
+  }, [activeMenuId]);
 
   const loadTasks = useCallback(() => {
     setLoading(true);
@@ -337,12 +362,14 @@ export function TasksPage() {
                 const overdue = isOverdue(task.dueDate);
                 const dueSoon = isDueSoon(task.dueDate);
                 return (
-                  <div
+                  <button
                     key={task.id}
+                    type="button"
                     onClick={() => handleOpenEdit(task)}
-                    className="flex flex-col justify-between rounded-lg border border-border-hairline bg-surface-subtle p-3 hover:border-brand-primary/40 cursor-pointer transition-colors"
+                    aria-label={`Edit upcoming task ${task.title}`}
+                    className="w-full text-left flex flex-col justify-between rounded-lg border border-border-hairline bg-surface-subtle p-3 hover:border-brand-primary/40 cursor-pointer transition-colors"
                   >
-                    <div>
+                    <div className="w-full">
                       <div className="flex items-center justify-between gap-2">
                         <span
                           className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-[10px] font-semibold border ${
@@ -355,7 +382,7 @@ export function TasksPage() {
                         </span>
                         {overdue ? (
                           <span className="inline-flex items-center gap-1 text-[11px] font-bold text-red-600 dark:text-red-400">
-                            <AlertCircle className="h-3 w-3" /> Overdue
+                            <AlertCircle className="h-3 w-3" aria-hidden="true" /> Overdue
                           </span>
                         ) : dueSoon ? (
                           <span className="text-[11px] font-medium text-amber-700 dark:text-amber-300">
@@ -368,9 +395,9 @@ export function TasksPage() {
                       </p>
                     </div>
                     <p className="mt-2 text-[11px] text-ink-muted flex items-center gap-1">
-                      <Calendar className="h-3 w-3" /> {formatDate(task.dueDate)}
+                      <Calendar className="h-3 w-3" aria-hidden="true" /> {formatDate(task.dueDate)}
                     </p>
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -476,7 +503,6 @@ export function TasksPage() {
                             key={task.id}
                             draggable
                             onDragStart={(e) => handleDragStart(e, task.id)}
-                            onClick={() => handleOpenEdit(task)}
                             className="group relative rounded-xl border border-border-hairline bg-surface-canvas p-4 shadow-2xs hover:border-brand-primary/50 transition-all cursor-grab active:cursor-grabbing"
                           >
                             <div className="flex items-start justify-between gap-2">
@@ -493,20 +519,31 @@ export function TasksPage() {
                               {/* Action Menu / Dropdown */}
                               <div
                                 className="relative"
+                                data-task-menu={task.id}
                                 onClick={(e) => e.stopPropagation()}
                               >
                                 <button
+                                  ref={(el) => {
+                                    menuTriggerRefs.current[task.id] = el;
+                                  }}
                                   type="button"
+                                  aria-label={`Task actions for ${task.title}`}
+                                  aria-haspopup="menu"
+                                  aria-expanded={activeMenuId === task.id}
                                   onClick={() =>
                                     setActiveMenuId(activeMenuId === task.id ? null : task.id)
                                   }
                                   className="p-1 text-ink-muted hover:text-ink-primary rounded hover:bg-surface-subtle"
                                   title="Task actions"
                                 >
-                                  <MoreVertical className="h-4 w-4" />
+                                  <MoreVertical className="h-4 w-4" aria-hidden="true" />
                                 </button>
                                 {activeMenuId === task.id && (
-                                  <div className="absolute right-0 top-7 z-20 w-44 rounded-lg border border-border-hairline bg-surface-canvas p-1 shadow-lg text-xs">
+                                  <div
+                                    role="menu"
+                                    aria-label={`Actions for ${task.title}`}
+                                    className="absolute right-0 top-7 z-20 w-44 rounded-lg border border-border-hairline bg-surface-canvas p-1 shadow-lg text-xs"
+                                  >
                                     <div className="px-2 py-1 font-semibold text-[10px] uppercase text-ink-muted">
                                       Move to...
                                     </div>
@@ -514,6 +551,7 @@ export function TasksPage() {
                                       <button
                                         key={s}
                                         type="button"
+                                        role="menuitem"
                                         onClick={() => {
                                           setActiveMenuId(null);
                                           handleStatusChange(task.id, s);
@@ -526,36 +564,45 @@ export function TasksPage() {
                                     <div className="my-1 border-t border-border-hairline" />
                                     <button
                                       type="button"
+                                      role="menuitem"
                                       onClick={() => {
                                         setActiveMenuId(null);
                                         handleOpenEdit(task);
                                       }}
                                       className="w-full text-left px-2 py-1.5 rounded hover:bg-surface-subtle text-ink-primary flex items-center gap-1.5"
                                     >
-                                      <Pencil className="h-3.5 w-3.5" /> Edit task
+                                      <Pencil className="h-3.5 w-3.5" aria-hidden="true" /> Edit task
                                     </button>
                                     <button
                                       type="button"
+                                      role="menuitem"
                                       onClick={() => {
                                         setActiveMenuId(null);
                                         handleDelete(task.id);
                                       }}
                                       className="w-full text-left px-2 py-1.5 rounded hover:bg-red-50 text-red-600 dark:hover:bg-red-950/30 flex items-center gap-1.5"
                                     >
-                                      <Trash2 className="h-3.5 w-3.5" /> Delete
+                                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Delete
                                     </button>
                                   </div>
                                 )}
                               </div>
                             </div>
 
-                            <h4
-                              className={`mt-2 font-display text-sm font-semibold text-ink-primary ${
-                                status === 'completed' ? 'line-through text-ink-muted' : ''
-                              }`}
+                            <button
+                              type="button"
+                              onClick={() => handleOpenEdit(task)}
+                              aria-label={`Edit task ${task.title}`}
+                              className="mt-2 block w-full text-left rounded"
                             >
-                              {task.title}
-                            </h4>
+                              <h4
+                                className={`font-display text-sm font-semibold text-ink-primary hover:text-brand-primary transition-colors ${
+                                  status === 'completed' ? 'line-through text-ink-muted' : ''
+                                }`}
+                              >
+                                {task.title}
+                              </h4>
+                            </button>
 
                             {task.description && (
                               <p className="mt-1 text-xs text-ink-secondary line-clamp-2">
